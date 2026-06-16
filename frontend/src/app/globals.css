@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .glass-card {
+      background-color: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 0.5px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 4px 24px rgba(29, 29, 31, 0.05);
+  }
+  
+  .input-field {
+      background-color: rgba(250, 249, 245, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 1rem;
+      transition: all 0.3s ease;
+  }
+  
+  .input-field:focus {
+      outline: none;
+      border-color: transparent;
+      background-clip: padding-box;
+      box-shadow: 0 0 0 2px rgba(42, 129, 255, 0.5); /* Electric aura start approx */
+  }
+  
+  .skill-chip.selected {
+      background: linear-gradient(to right, #F97316, #EC4899);
+      color: white;
+      border: none;
+  }
+  
+  .skill-chip {
+      background: rgba(249, 115, 22, 0.1);
+      color: #1c1b1b;
+      border: 1px solid transparent;
+  }
+  
+  /* Custom range slider */
+  input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      background: transparent;
+  }
+  
+  input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 24px;
+      width: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #2A81FF;
+      cursor: pointer;
+      margin-top: -10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  
+  input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 4px;
+      cursor: pointer;
+      background: #e5e2e1;
+      border-radius: 2px;
+  }
+
+  .page-background {
+      background-color: #fdf8f8;
+      background-image: 
+          radial-gradient(at 0% 0%, rgba(42, 129, 255, 0.03) 0px, transparent 50%),
+          radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.03) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: #1c1b1b;
+  }
+
+  .glass-panel {
+      background-color: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 0.5px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 4px 24px -4px rgba(29, 29, 31, 0.05);
+  }
+
+  .glass-input {
+      background-color: rgba(250, 249, 245, 0.5);
+      border: 1px solid rgba(199, 198, 202, 0.5);
+      transition: all 0.3s ease;
+  }
+
+  .glass-input:focus-within {
+      border-image: linear-gradient(to right, #2A81FF, #A855F7) 1;
+      box-shadow: 0 0 15px rgba(42, 129, 255, 0.2);
+      background-color: rgba(255, 255, 255, 0.9);
+  }
+
+  .gradient-button {
+      background: linear-gradient(135deg, #2A81FF, #A855F7);
+      box-shadow: 0 4px 12px rgba(42, 129, 255, 0.2);
+      transition: all 0.3s ease;
+  }
+
+  .gradient-button:hover {
+      box-shadow: 0 6px 16px rgba(168, 85, 247, 0.3);
+      transform: translateY(-1px);
+  }
+
+  .agent-card-active {
+      border: 1px solid transparent;
+      background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)) padding-box,
+                  linear-gradient(135deg, #2A81FF, #A855F7) border-box;
+  }
+
+  .status-pulse {
+      animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+
+  .chip-active {
+      background-color: rgba(42, 129, 255, 0.1);
+      color: #030304;
+      border-color: rgba(42, 129, 255, 0.3);
+  }
+
+  .chip-inactive {
+      background-color: transparent;
+      color: #5e5f5c;
+      border-color: #c7c6ca;
+  }
+  
+  .chip-inactive:hover {
+      background-color: rgba(229, 226, 225, 0.5);
+      color: #1c1b1b;
+  }
+
+  .gradient-text-electric {
+      background: linear-gradient(to right, #2A81FF, #A855F7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+  }
+  .gradient-bg-electric {
+      background: linear-gradient(to right, #2A81FF, #A855F7);
+  }
+  .gradient-bg-emerald {
+      background: linear-gradient(to right, #10B981, #14B8A6);
+  }
+}

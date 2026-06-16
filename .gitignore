@@ -14,3 +14,12 @@ venv/
 dist/
 build/
 *.egg-info/
+
+# Temporary Scripts and Files
+test_*.py
+*_table.py
+download_*.py
+patch_*.py
+update_*.py
+diff.patch
+

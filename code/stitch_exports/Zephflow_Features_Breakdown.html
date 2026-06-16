@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Zephflow Features - Powering Creative Intent</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed": "#1f1a19",
+                      "sunset-vibe-end": "#EC4899",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#211c1b",
+                      "on-surface-variant": "#46464a",
+                      "on-surface": "#1c1b1b",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#1d1d1f",
+                      "outline": "#77767b",
+                      "error": "#ba1a1a",
+                      "background": "#fdf8f8",
+                      "tertiary": "#040302",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-error": "#ffffff",
+                      "on-tertiary-container": "#8c8382",
+                      "on-background": "#1c1b1b",
+                      "inverse-surface": "#313030",
+                      "secondary-container": "#e0e0dc",
+                      "on-secondary-container": "#626360",
+                      "on-tertiary-fixed-variant": "#4c4544",
+                      "glass-surface": "rgba(255, 255, 255, 0.7)",
+                      "sunset-vibe-start": "#F97316",
+                      "primary": "#030304",
+                      "surface-variant": "#e5e2e1",
+                      "on-tertiary": "#ffffff",
+                      "surface-bright": "#fdf8f8",
+                      "muted-slate": "#6B7280",
+                      "on-error-container": "#93000a",
+                      "on-primary-container": "#868587",
+                      "secondary-fixed": "#e3e2df",
+                      "outline-variant": "#c7c6ca",
+                      "surface-container-high": "#ebe7e7",
+                      "on-primary-fixed": "#1b1b1d",
+                      "primary-fixed": "#e4e2e4",
+                      "on-primary-fixed-variant": "#474649",
+                      "surface-tint": "#5f5e60",
+                      "tertiary-fixed": "#ebe0de",
+                      "surface": "#fdf8f8",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed": "#1b1c1a",
+                      "emerald-pulse-start": "#10B981",
+                      "electric-aura-end": "#A855F7",
+                      "surface-container-low": "#f7f3f2",
+                      "emerald-pulse-end": "#14B8A6",
+                      "primary-fixed-dim": "#c8c6c8",
+                      "tertiary-fixed-dim": "#cec4c2",
+                      "on-secondary-fixed-variant": "#464744",
+                      "surface-container": "#f1edec",
+                      "inverse-primary": "#c8c6c8",
+                      "secondary-fixed-dim": "#c7c7c3",
+                      "glass-border": "rgba(255, 255, 255, 0.4)",
+                      "on-primary": "#ffffff",
+                      "surface-dim": "#ddd9d9",
+                      "electric-aura-start": "#2A81FF",
+                      "secondary": "#5e5f5c",
+                      "inverse-on-surface": "#f4f0ef"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "2xl": "1rem",
+                      "3xl": "2rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "12px",
+                      "xl": "64px",
+                      "md": "24px",
+                      "container-max": "1200px",
+                      "base": "8px",
+                      "lg": "40px",
+                      "gutter": "24px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "caption": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-caps": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "display-mobile": ["Inter"],
+                      "display": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "caption": ["13px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500" }],
+                      "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                      "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                      "headline-sm": ["24px", { "lineHeight": "1.4", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                      "headline-md": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+                      "display-mobile": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                      "display": ["80px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                      "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body {
+            background-color: #FAF9F5; /* Warm Ivory Override */
+            color: #1c1b1b;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 0.5px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 40px -10px rgba(29, 29, 31, 0.05);
+            border-radius: 2rem; /* 32px pill-shaped rounding as requested */
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #2A81FF, #A855F7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-button {
+            background: linear-gradient(to right, #2A81FF, #A855F7);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(42, 129, 255, 0.3);
+        }
+        .gradient-button:hover {
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+            transform: translateY(-2px);
+        }
+        .emerald-icon {
+            background: linear-gradient(to bottom right, #10B981, #14B8A6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Custom noise texture overlay for tactile feel */
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.02;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="font-body-md antialiased overflow-x-hidden selection:bg-electric-aura-start selection:text-white">
+<div class="noise-overlay"></div>
+<!-- TopNavBar -->
+<nav class="sticky top-0 w-full z-50 bg-glass-surface dark:bg-tertiary-container/80 backdrop-blur-md border-b border-glass-border shadow-sm flex justify-between items-center h-20 px-xl max-w-container-max mx-auto">
+<div class="font-headline-sm text-headline-sm font-bold text-primary dark:text-on-primary-fixed">
+            Zephflow
+        </div>
+<div class="hidden md:flex gap-md">
+<!-- Active state explicitly handled per JSON rules: Features is the current page -->
+<a class="font-body-md text-body-md text-primary dark:text-on-primary font-bold border-b-2 border-sunset-vibe-start pb-1 hover:text-sunset-vibe-end transition-colors duration-200" href="#">Features</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-sunset-vibe-end transition-colors duration-200" href="#">Pricing</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-sunset-vibe-end transition-colors duration-200" href="#">Community</a>
+</div>
+<div class="flex items-center gap-sm">
+<button class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-sunset-vibe-end transition-colors duration-200 px-4 py-2">Login</button>
+<button class="gradient-button font-body-md text-body-md px-6 py-2 rounded-full font-medium">Get Started</button>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-xl py-xl space-y-32">
+<!-- Hero Section -->
+<section class="text-center pt-20 pb-10 flex flex-col items-center">
+<h1 class="font-display-mobile md:font-display text-primary max-w-4xl mx-auto leading-tight mb-md">
+                Powering the next generation of <span class="gradient-text">creative intent</span>
+</h1>
+<p class="font-body-lg text-body-lg text-muted-slate max-w-2xl mx-auto mb-lg">
+                Zephflow merges autonomous intelligence with elegant design, providing a fluid workspace where complex workflows become effortless and ideas execute themselves.
+            </p>
+<div class="flex gap-4">
+<button class="gradient-button font-body-md text-body-md px-8 py-4 rounded-full font-medium flex items-center gap-2">
+                    Explore Platform
+                    <span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Feature 1: Multi-Agent Orchestration -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-xl items-center">
+<div class="order-2 md:order-1 glass-panel p-lg aspect-square flex items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-tr from-surface-variant to-transparent opacity-50"></div>
+<!-- Stylized representation of nodes -->
+<img alt="Nodes connecting" class="w-full h-full object-cover rounded-2xl absolute inset-0 mix-blend-multiply opacity-80 transition-transform duration-700 group-hover:scale-105" data-alt="A highly stylized 3D abstract illustration featuring interconnected glowing geometric nodes suspended in a bright, minimalist studio environment. The nodes are connected by thin, luminous lines, representing multi-agent orchestration. The aesthetic relies on warm ivory backgrounds, deep charcoal elements, and subtle high-chroma gradients of electric blue and purple, reflecting a premium, developer-centric creative ecosystem." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYkdvIOPlWahH7ORZBvysA10QLjPHkT7an6NBALz5HmLkMqUjrtwJPVndRHSqRmxW-311O7wNZPm7-hzUk0T4_3I9x048_JSLEJ2_0YdOCkmmrL8z3X1tWFRm53Ol22AYCjgRSLxRdgYuglINFf_vUTpNpy3LKvzwp3ZwY8a23e5BQF92D2K_tGLgA_VMapexv8huadq7ER8y7Kv1XG0oDXLI0D3ELd82jhIMmeTt6gv-nPcOsQiQxmbLXuDeiJKG8CoOd_1BOlzE"/>
+<div class="relative z-10 bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-white/50 shadow-lg transform translate-y-8 group-hover:translate-y-0 transition-transform duration-500 max-w-xs">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-electric-aura-start/10 flex items-center justify-center text-electric-aura-start">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<div class="font-caption text-caption text-primary">Orchestrator Active</div>
+</div>
+<div class="space-y-2">
+<div class="h-2 bg-surface-variant rounded-full w-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-electric-aura-start to-electric-aura-end w-3/4"></div>
+</div>
+<div class="font-caption text-caption text-muted-slate flex justify-between">
+<span>Processing threads</span>
+<span>75%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="order-1 md:order-2 space-y-md">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-electric-aura-start/10 text-electric-aura-start font-label-caps text-label-caps uppercase">
+<span class="material-symbols-outlined text-[16px]">account_tree</span>
+                    Architecture
+                </div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Multi-Agent Orchestration</h2>
+<p class="font-body-md text-body-md text-muted-slate">
+                    Deploy an array of specialized AI agents working in concert. From initial research to final execution, Zephflow manages the complex web of dependencies, allowing you to focus on high-level creative direction while the system handles the minutiae.
+                </p>
+<ul class="space-y-4 pt-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-electric-aura-start mt-1">check_circle</span>
+<div>
+<strong class="font-body-md text-body-md text-primary block">Autonomous Task Delegation</strong>
+<span class="font-caption text-caption text-muted-slate">Agents self-organize based on skill requirements.</span>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-electric-aura-start mt-1">check_circle</span>
+<div>
+<strong class="font-body-md text-body-md text-primary block">Conflict Resolution</strong>
+<span class="font-caption text-caption text-muted-slate">Built-in protocols to handle contradictory outputs seamlessly.</span>
+</div>
+</li>
+</ul>
+</div>
+</section>
+<!-- Feature 2: Real-Time Collaborative Workspace -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-xl items-center">
+<div class="space-y-md">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sunset-vibe-start/10 text-sunset-vibe-start font-label-caps text-label-caps uppercase">
+<span class="material-symbols-outlined text-[16px]">group_work</span>
+                    Workspace
+                </div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Real-Time Collaborative Workspace</h2>
+<p class="font-body-md text-body-md text-muted-slate">
+                    A canvas designed for human-AI synergy. Invite your team into a fluid, glassmorphic environment where human intuition meets machine intelligence. Edit simultaneously, brainstorm dynamically, and watch your collective ideas take shape instantly.
+                </p>
+</div>
+<div class="glass-panel p-2 flex flex-col h-[400px]">
+<!-- Mockup Header -->
+<div class="h-12 border-b border-glass-border flex items-center px-4 justify-between">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-surface-variant"></div>
+<div class="w-3 h-3 rounded-full bg-surface-variant"></div>
+<div class="w-3 h-3 rounded-full bg-surface-variant"></div>
+</div>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-sunset-vibe-start flex items-center justify-center text-white font-caption text-caption">JD</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-electric-aura-start flex items-center justify-center text-white font-caption text-caption">AI</div>
+</div>
+</div>
+<!-- Mockup Body -->
+<div class="flex-1 p-6 flex flex-col gap-4 relative bg-[radial-gradient(#e5e2e1_1px,transparent_1px)] [background-size:16px_16px]">
+<div class="bg-white/80 backdrop-blur shadow-sm p-4 rounded-xl border border-white max-w-[80%]">
+<p class="font-body-md text-body-md text-primary">Let's refine the onboarding flow. I need three distinct variations focusing on speed.</p>
+</div>
+<div class="bg-primary-container p-4 rounded-xl shadow-lg border border-primary-fixed-dim self-end max-w-[80%] relative group">
+<div class="absolute -top-3 -right-3 w-6 h-6 rounded-full bg-electric-aura-start flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[14px]">smart_toy</span>
+</div>
+<p class="font-caption text-caption text-on-primary">Generating variations. I'll optimize for a minimal-click path while retaining the core value proposition steps.</p>
+<div class="mt-3 flex gap-2">
+<div class="h-2 w-12 bg-on-primary/20 rounded-full overflow-hidden">
+<div class="h-full bg-electric-aura-end w-full animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature 3: Cross-Platform Synchronization -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-xl items-center">
+<div class="order-2 md:order-1 flex gap-4 h-[400px]">
+<div class="w-1/2 glass-panel p-4 flex flex-col relative mt-10">
+<div class="flex-1 rounded-xl overflow-hidden relative">
+<img alt="Mobile Dashboard view" class="w-full h-full object-cover" data-alt="A clean, minimalist presentation of a data dashboard on a tablet interface. The dashboard features translucent charts and glassmorphic UI elements over a warm ivory background. The composition is sleek and modern, utilizing soft ambient shadows and high-quality tactile surfaces that embody a premium hybrid aesthetic. Emerald green accents highlight data points." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn2vH6tM3M4LyJConDOlQvXc4F83YdI0cyoB6_PxRdjVUdRMuisAT6-25bBodjkCkiOduP74STK3jQRWnH-t5ejbsJNxSyrkKOIsn-yE1YmoyOO_W4piCOgAbwf-q9SPEJf4s_g1fKQD9zC4sFgYq6182MbIpDLAScvvvqvKTs8ns3cRoBT5MPiluTmpLQoIyAfb-UZ6idICEEaY2vvIdivHvuPLaKrhKQfig-XeRQFG8hG7V6quWJbmOo6Q5CPIJHHudkUzvpxhA"/>
+</div>
+</div>
+<div class="w-1/2 glass-panel p-4 flex flex-col relative mb-10">
+<div class="flex-1 rounded-xl overflow-hidden relative">
+<img alt="Desktop view" class="w-full h-full object-cover" data-alt="A sleek desktop monitor displaying complex data visualizations and workflow tracks. The interface features high-chroma emerald green and vibrant purple accents indicating task completion and active nodes against a frosted glass panel background. The overall lighting is high-key, creating an atmosphere of structured calm and professional precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxHCyvTyokVnE0PfPy9gF6mihKMkE8LMmfTxoFt9BuFx4fKc_ns9dWKss1on-8kiQpAkUJZgvqkPiTtFAe7OXNOg-YcGfKtI6t3AvX-wYFP1-4Khfm8MFC0mr3EHLkX__LOJZejtU2zv0FsCm9RTA0egd5mrqNOkz1-R2IugeTBu95ZfkeCx4HD3hQAXpS2vKnpVmBMbNYZZ_dU17Gci9CSAjDy-WiGXJs2N-f7lDbECl0oPMg7lIsJcSxMVh-mHZOUcOONbdBvb8"/>
+</div>
+<!-- Emerald Sync Icon Floating -->
+<div class="absolute top-1/2 -left-6 transform -translate-y-1/2 w-12 h-12 rounded-full bg-white shadow-xl flex items-center justify-center z-20 border border-emerald-pulse-start/20">
+<span class="material-symbols-outlined emerald-icon text-2xl font-bold">sync</span>
+</div>
+</div>
+</div>
+<div class="order-1 md:order-2 space-y-md">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-pulse-start/10 text-emerald-pulse-start font-label-caps text-label-caps uppercase">
+<span class="material-symbols-outlined text-[16px]">devices</span>
+                    Ecosystem
+                </div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Cross-Platform Synchronization</h2>
+<p class="font-body-md text-body-md text-muted-slate">
+                    Your creative ecosystem travels with you. Whether you're making deep architectural changes on a desktop or quick tactical adjustments on a tablet, Zephflow maintains absolute state continuity across all your devices with sub-second latency.
+                </p>
+<div class="grid grid-cols-2 gap-4 pt-4">
+<div class="bg-surface rounded-xl p-4 border border-outline-variant/30">
+<span class="material-symbols-outlined emerald-icon mb-2">speed</span>
+<div class="font-body-md font-bold text-primary">Zero Lag</div>
+<div class="font-caption text-caption text-muted-slate">Instant state updates</div>
+</div>
+<div class="bg-surface rounded-xl p-4 border border-outline-variant/30">
+<span class="material-symbols-outlined emerald-icon mb-2">cloud_done</span>
+<div class="font-body-md font-bold text-primary">Cloud Native</div>
+<div class="font-caption text-caption text-muted-slate">Distributed architecture</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature 4: Advanced Analytics & Insights -->
+<section class="glass-panel p-xl flex flex-col md:flex-row gap-xl items-center">
+<div class="w-full md:w-1/3 space-y-md">
+<h2 class="font-headline-lg text-headline-lg text-primary">Deep System Insights</h2>
+<p class="font-body-md text-body-md text-muted-slate">
+                    Peel back the layers of your automated workflows. Our analytics engine visualizes agent performance, resource allocation, and timeline estimations through beautiful, readable tactile surfaces.
+                </p>
+</div>
+<div class="w-full md:w-2/3 grid grid-cols-2 gap-4">
+<div class="bg-white/60 backdrop-blur-md p-6 rounded-2xl border border-white/40 shadow-sm">
+<div class="text-caption text-muted-slate mb-1">Agent Efficiency</div>
+<div class="text-headline-md font-bold text-primary mb-4">94.2%</div>
+<!-- Minimal chart representation -->
+<div class="flex items-end gap-2 h-16 w-full">
+<div class="w-1/5 bg-surface-variant rounded-t-sm h-[40%]"></div>
+<div class="w-1/5 bg-surface-variant rounded-t-sm h-[60%]"></div>
+<div class="w-1/5 bg-surface-variant rounded-t-sm h-[50%]"></div>
+<div class="w-1/5 bg-surface-variant rounded-t-sm h-[80%]"></div>
+<div class="w-1/5 bg-gradient-to-t from-electric-aura-start to-electric-aura-end rounded-t-sm h-[100%] shadow-[0_0_15px_rgba(42,129,255,0.4)]"></div>
+</div>
+</div>
+<div class="bg-white/60 backdrop-blur-md p-6 rounded-2xl border border-white/40 shadow-sm flex flex-col justify-between">
+<div>
+<div class="text-caption text-muted-slate mb-1">Active Track</div>
+<div class="text-body-md font-bold text-primary">Design System Generation</div>
+</div>
+<div class="mt-4 flex items-center justify-between">
+<span class="inline-flex items-center gap-1 text-emerald-pulse-start text-caption font-bold bg-emerald-pulse-start/10 px-2 py-1 rounded">
+<span class="w-2 h-2 rounded-full bg-emerald-pulse-start animate-pulse"></span>
+                            Running
+                        </span>
+<span class="text-caption text-muted-slate">Est. 2m</span>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="text-center py-20 bg-surface rounded-3xl border border-outline-variant/20 shadow-sm">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-sm">Ready to automate your workflow?</h2>
+<p class="font-body-md text-body-md text-muted-slate max-w-xl mx-auto mb-lg">
+                Join thousands of creative professionals who have elevated their output with Zephflow's autonomous intelligence.
+            </p>
+<button class="gradient-button font-body-md text-body-md px-10 py-4 rounded-full font-bold text-lg inline-flex items-center gap-2">
+                Start Free Trial
+                <span class="material-symbols-outlined">rocket_launch</span>
+</button>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl border-t border-outline-variant dark:border-outline bg-surface dark:bg-tertiary-container mt-20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-xl max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-2">
+<div class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed mb-4">
+                    Zephflow
+                </div>
+<p class="font-caption text-caption text-muted-slate dark:text-on-surface-variant max-w-xs">
+                    © 2024 Zephflow. Autonomous intelligence for creative minds.
+                </p>
+</div>
+<div class="col-span-1">
+<ul class="space-y-2">
+<li><a class="font-caption text-caption text-muted-slate dark:text-on-surface-variant hover:text-emerald-pulse-start transition-colors" href="#">Terms of Service</a></li>
+<li><a class="font-caption text-caption text-muted-slate dark:text-on-surface-variant hover:text-emerald-pulse-start transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="font-caption text-caption text-muted-slate dark:text-on-surface-variant hover:text-emerald-pulse-start transition-colors" href="#">Security</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<ul class="space-y-2">
+<li><a class="font-caption text-caption text-muted-slate dark:text-on-surface-variant hover:text-emerald-pulse-start transition-colors" href="#">Status</a></li>
+<li><a class="font-caption text-caption text-muted-slate dark:text-on-surface-variant hover:text-emerald-pulse-start transition-colors" href="#">Twitter</a></li>
+<li><a class="font-caption text-caption text-muted-slate dark:text-on-surface-variant hover:text-emerald-pulse-start transition-colors" href="#">GitHub</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body></html>

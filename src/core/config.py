@@ -21,5 +21,12 @@ class Settings(BaseSettings):
     APP_VERSION: str = Field(default="0.1.0")
     ENVIRONMENT: str = Field(default="development")
 
+    # Security: CORS allowed origins (comma-separated in .env)
+    CORS_ALLOWED_ORIGINS: list[str] = Field(default=["http://localhost:3000"])
+
+    # Security: jailed directories for spec files and cloned repos
+    WORKSPACE_DIR: str = Field(default="./workspaces")
+    REPOS_DIR: str = Field(default="./repos")
+
 
 settings = Settings()

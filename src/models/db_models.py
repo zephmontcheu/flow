@@ -18,6 +18,18 @@ class Agent(SQLModel, table=True):
     skills: str
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
+##Représente une compétence (Skill) qu'un agent peut posséder
+class Skill(SQLModel, table=True):
+    __tablename__: ClassVar[str] = "skill"
+
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()), primary_key=True)
+    name: str
+    description: str | None = Field(default=None)
+    is_predefined: bool = Field(default=False)
+    user_id: str | None = Field(default=None)
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+
+
 ##onfiguration d'un dépôt de code (URL, branche, chemin local).
 class RepositoryConfig(SQLModel, table=True):
     __tablename__: ClassVar[str] = "repository_config"

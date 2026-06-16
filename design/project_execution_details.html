@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Zephflow - Project Execution</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#5e5f5c",
+                        "on-secondary-fixed-variant": "#464744",
+                        "on-secondary": "#ffffff",
+                        "emerald-pulse-start": "#10B981",
+                        "emerald-pulse-end": "#14B8A6",
+                        "inverse-surface": "#313030",
+                        "surface-tint": "#5f5e60",
+                        "on-background": "#1c1b1b",
+                        "tertiary": "#040302",
+                        "surface-container-high": "#ebe7e7",
+                        "secondary-container": "#e0e0dc",
+                        "tertiary-fixed": "#ebe0de",
+                        "on-tertiary-container": "#8c8382",
+                        "on-primary-fixed": "#1b1b1d",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#474649",
+                        "secondary-fixed": "#e3e2df",
+                        "inverse-on-surface": "#f4f0ef",
+                        "on-secondary-container": "#626360",
+                        "tertiary-fixed-dim": "#cec4c2",
+                        "outline-variant": "#c7c6ca",
+                        "muted-slate": "#6B7280",
+                        "outline": "#77767b",
+                        "electric-aura-start": "#2A81FF",
+                        "surface-bright": "#fdf8f8",
+                        "surface-variant": "#e5e2e1",
+                        "surface": "#fdf8f8",
+                        "electric-aura-end": "#A855F7",
+                        "sunset-vibe-end": "#EC4899",
+                        "background": "#fdf8f8",
+                        "sunset-vibe-start": "#F97316",
+                        "on-surface-variant": "#46464a",
+                        "on-tertiary-fixed": "#1f1a19",
+                        "glass-surface": "rgba(255, 255, 255, 0.7)",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "glass-border": "rgba(255, 255, 255, 0.4)",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#030304",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#f1edec",
+                        "on-primary-container": "#868587",
+                        "primary-container": "#1d1d1f",
+                        "on-tertiary-fixed-variant": "#4c4544",
+                        "inverse-primary": "#c8c6c8",
+                        "primary-fixed": "#e4e2e4",
+                        "on-surface": "#1c1b1b",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#ddd9d9",
+                        "surface-container-low": "#f7f3f2",
+                        "on-secondary-fixed": "#1b1c1a",
+                        "secondary-fixed-dim": "#c7c7c3",
+                        "tertiary-container": "#211c1b",
+                        "primary-fixed-dim": "#c8c6c8",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "2rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "base": "8px",
+                        "xl": "64px",
+                        "container-max": "1200px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "lg": "40px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "display": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-mobile": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "caption": ["13px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500" }],
+                        "display": ["80px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #FAF9F5;
+        }
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 0.5px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 30px rgba(29, 29, 31, 0.05);
+        }
+        .gradient-text-electric {
+            background: linear-gradient(to right, #2A81FF, #A855F7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-bg-electric {
+            background: linear-gradient(to right, #2A81FF, #A855F7);
+        }
+        .gradient-bg-emerald {
+            background: linear-gradient(to right, #10B981, #14B8A6);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background min-h-screen flex">
+<!-- SideNavBar Integration -->
+<nav class="bg-glass-surface dark:bg-glass-surface h-screen w-[280px] sticky left-0 top-0 backdrop-blur-[30px] border-r border-glass-border shadow-[rgba(29,29,31,0.05)_0px_4px_30px] flex flex-col py-lg px-md z-50">
+<div class="mb-xl">
+<div class="font-headline-sm text-headline-sm font-bold text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined text-[32px] gradient-text-electric">blur_on</span>
+                Zephflow
+            </div>
+<p class="font-caption text-caption text-on-surface-variant mt-xs">AI Orchestration</p>
+</div>
+<div class="flex-1 space-y-sm">
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-primary font-bold border-r-2 border-primary bg-white/10 active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+                Projects
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-secondary-container opacity-70 hover:bg-white/10 hover:text-primary transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+                Agents
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-secondary-container opacity-70 hover:bg-white/10 hover:text-primary transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+                Workflow
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-secondary-container opacity-70 hover:bg-white/10 hover:text-primary transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">cloud</span>
+                Cloud
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-secondary-container opacity-70 hover:bg-white/10 hover:text-primary transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+                Usage
+            </a>
+</div>
+<div class="mt-auto pt-lg border-t border-glass-border">
+<button class="w-full py-sm px-md rounded-full gradient-bg-electric text-white font-caption text-caption shadow-[0_4px_14px_rgba(42,129,255,0.39)] hover:opacity-90 transition-opacity active:scale-95 duration-200 flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Pipeline
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 max-w-container-max mx-auto p-xl">
+<!-- Header Section -->
+<header class="mb-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-md">
+<div>
+<div class="flex items-center gap-sm mb-xs">
+<h1 class="font-headline-lg text-headline-lg text-primary">E-Commerce Q3 Scaling</h1>
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-emerald-pulse-start/10 text-emerald-pulse-start font-label-caps text-label-caps border border-emerald-pulse-start/20">
+<span class="w-2 h-2 rounded-full bg-emerald-pulse-start mr-2 animate-pulse"></span>
+                        Running
+                    </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Execution ID: #ZEPH-8892 • Started 2h ago</p>
+</div>
+<div class="flex gap-md">
+<div class="text-right">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-xs">TOTAL TASKS</p>
+<p class="font-headline-sm text-headline-sm text-primary">24 / 36</p>
+</div>
+<div class="w-px h-10 bg-outline-variant self-center mx-sm"></div>
+<div class="text-right">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-xs">TOTAL COST</p>
+<p class="font-headline-sm text-headline-sm text-primary">$14.20</p>
+</div>
+</div>
+</header>
+<!-- Resource Usage Dashboard -->
+<section class="mb-xl">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-md">Resource Usage</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Token Consumption Card -->
+<div class="glass-card rounded-3xl p-lg col-span-2">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-body-lg text-body-lg font-semibold text-primary">Token Consumption</h3>
+<span class="material-symbols-outlined text-outline">data_usage</span>
+</div>
+<div class="space-y-lg mt-md">
+<div>
+<div class="flex justify-between text-caption font-caption mb-xs">
+<span class="text-on-surface-variant">Tokens In (Context)</span>
+<span class="text-primary font-bold">1.2M</span>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[75%] rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-caption font-caption mb-xs">
+<span class="text-on-surface-variant">Tokens Out (Generated)</span>
+<span class="text-primary font-bold">340K</span>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full gradient-bg-electric w-[45%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Provider Breakdown Card -->
+<div class="glass-card rounded-3xl p-lg">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-body-lg text-body-lg font-semibold text-primary">Provider Split</h3>
+<span class="material-symbols-outlined text-outline">pie_chart</span>
+</div>
+<div class="space-y-sm mt-md">
+<div class="flex items-center justify-between p-sm rounded-xl bg-white/50 border border-white/20">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-caption">OAI</div>
+<span class="font-caption text-caption font-semibold">OpenAI (GPT-4o)</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">$11.50</span>
+</div>
+<div class="flex items-center justify-between p-sm rounded-xl bg-white/50 border border-white/20">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-tint flex items-center justify-center text-white text-caption">ANT</div>
+<span class="font-caption text-caption font-semibold">Anthropic (Opus)</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">$2.70</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Task Execution List -->
+<section>
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-headline-sm text-headline-sm text-primary">Task Execution</h2>
+<!-- Filter Bar -->
+<div class="flex gap-sm">
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-white/50 font-caption text-caption text-on-surface flex items-center gap-xs hover:bg-white transition-colors">
+                        Status <span class="material-symbols-outlined text-[16px]">arrow_drop_down</span>
+</button>
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-white/50 font-caption text-caption text-on-surface flex items-center gap-xs hover:bg-white transition-colors">
+                        Agent <span class="material-symbols-outlined text-[16px]">arrow_drop_down</span>
+</button>
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-white/50 font-caption text-caption text-on-surface flex items-center gap-xs hover:bg-white transition-colors">
+                        Model <span class="material-symbols-outlined text-[16px]">arrow_drop_down</span>
+</button>
+</div>
+</div>
+<div class="glass-card rounded-3xl overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-glass-border bg-white/30 font-label-caps text-label-caps text-on-surface-variant">
+<th class="p-md font-semibold">Task Name</th>
+<th class="p-md font-semibold">Agent</th>
+<th class="p-md font-semibold">Status</th>
+<th class="p-md font-semibold">Duration</th>
+<th class="p-md font-semibold">Tokens</th>
+<th class="p-md font-semibold">Cost</th>
+</tr>
+</thead>
+<tbody class="font-caption text-caption text-on-background divide-y divide-glass-border">
+<!-- Task Row 1: Running -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="p-md font-medium flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline-variant group-hover:text-electric-aura-start transition-colors">terminal</span>
+                                Compile product catalog data
+                            </td>
+<td class="p-md text-on-surface-variant">Data Scraper</td>
+<td class="p-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-electric-aura-start/10 text-electric-aura-start font-label-caps text-[10px] border border-electric-aura-start/20">
+<span class="material-symbols-outlined text-[12px] mr-1 animate-spin">sync</span> Running
+                                </span>
+</td>
+<td class="p-md text-on-surface-variant">45s</td>
+<td class="p-md text-on-surface-variant">12.4k</td>
+<td class="p-md text-on-surface-variant">--</td>
+</tr>
+<!-- Task Row 2: Success -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="p-md font-medium flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline-variant group-hover:text-emerald-pulse-start transition-colors">check_circle</span>
+                                Analyze competitor pricing
+                            </td>
+<td class="p-md text-on-surface-variant">Market Analyst</td>
+<td class="p-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-emerald-pulse-start/10 text-emerald-pulse-start font-label-caps text-[10px] border border-emerald-pulse-start/20">
+                                    Success
+                                </span>
+</td>
+<td class="p-md text-on-surface-variant">1m 12s</td>
+<td class="p-md text-on-surface-variant">45.2k</td>
+<td class="p-md text-on-surface-variant">$0.45</td>
+</tr>
+<!-- Task Row 3: Failed -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="p-md font-medium flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline-variant group-hover:text-error transition-colors">error</span>
+                                Generate API schema
+                            </td>
+<td class="p-md text-on-surface-variant">Code Architect</td>
+<td class="p-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-error/10 text-error font-label-caps text-[10px] border border-error/20">
+                                    Failed
+                                </span>
+</td>
+<td class="p-md text-on-surface-variant">12s</td>
+<td class="p-md text-on-surface-variant">2.1k</td>
+<td class="p-md text-on-surface-variant">$0.02</td>
+</tr>
+<!-- Task Row 4: Success -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="p-md font-medium flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline-variant group-hover:text-emerald-pulse-start transition-colors">check_circle</span>
+                                Initialize project repository
+                            </td>
+<td class="p-md text-on-surface-variant">System Admin</td>
+<td class="p-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-emerald-pulse-start/10 text-emerald-pulse-start font-label-caps text-[10px] border border-emerald-pulse-start/20">
+                                    Success
+                                </span>
+</td>
+<td class="p-md text-on-surface-variant">4s</td>
+<td class="p-md text-on-surface-variant">0.5k</td>
+<td class="p-md text-on-surface-variant">$0.01</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</body></html>

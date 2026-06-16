@@ -1,0 +1,436 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>E-Commerce Q3 Scaling - Zephflow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "electric-aura-start": "#2A81FF",
+                      "surface-variant": "#e5e2e1",
+                      "on-tertiary-fixed-variant": "#4c4544",
+                      "on-secondary-container": "#626360",
+                      "surface-bright": "#fdf8f8",
+                      "tertiary": "#040302",
+                      "error": "#ba1a1a",
+                      "on-error-container": "#93000a",
+                      "surface-container-high": "#ebe7e7",
+                      "surface-dim": "#ddd9d9",
+                      "muted-slate": "#6B7280",
+                      "sunset-vibe-end": "#EC4899",
+                      "on-primary-container": "#868587",
+                      "emerald-pulse-end": "#14B8A6",
+                      "surface": "#fdf8f8",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed": "#1b1b1d",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed-variant": "#464744",
+                      "inverse-primary": "#c8c6c8",
+                      "glass-surface": "rgba(255, 255, 255, 0.7)",
+                      "background": "#fdf8f8",
+                      "sunset-vibe-start": "#F97316",
+                      "secondary-fixed-dim": "#c7c7c3",
+                      "on-secondary-fixed": "#1b1c1a",
+                      "inverse-on-surface": "#f4f0ef",
+                      "on-tertiary": "#ffffff",
+                      "emerald-pulse-start": "#10B981",
+                      "electric-aura-end": "#A855F7",
+                      "secondary-fixed": "#e3e2df",
+                      "primary-fixed-dim": "#c8c6c8",
+                      "primary-fixed": "#e4e2e4",
+                      "primary-container": "#1d1d1f",
+                      "on-primary-fixed-variant": "#474649",
+                      "on-tertiary-fixed": "#1f1a19",
+                      "glass-border": "rgba(255, 255, 255, 0.4)",
+                      "surface-tint": "#5f5e60",
+                      "secondary-container": "#e0e0dc",
+                      "secondary": "#5e5f5c",
+                      "tertiary-fixed": "#ebe0de",
+                      "on-surface": "#1c1b1b",
+                      "outline-variant": "#c7c6ca",
+                      "on-background": "#1c1b1b",
+                      "surface-container-low": "#f7f3f2",
+                      "surface-container-highest": "#e5e2e1",
+                      "tertiary-container": "#211c1b",
+                      "outline": "#77767b",
+                      "on-surface-variant": "#46464a",
+                      "primary": "#030304",
+                      "tertiary-fixed-dim": "#cec4c2",
+                      "on-error": "#ffffff",
+                      "on-tertiary-container": "#8c8382",
+                      "surface-container": "#f1edec",
+                      "inverse-surface": "#313030",
+                      "error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "40px",
+                      "gutter": "24px",
+                      "xs": "4px",
+                      "xl": "64px",
+                      "md": "24px",
+                      "container-max": "1200px",
+                      "sm": "12px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "display-mobile": [
+                              "Inter"
+                      ],
+                      "display": [
+                              "Inter"
+                      ],
+                      "caption": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-mobile": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "display": [
+                              "80px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "caption": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.03em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex w-[280px] h-screen sticky left-0 top-0 bg-glass-surface dark:bg-surface-container-low backdrop-blur-[30px] border-r border-glass-border shadow-[rgba(29,29,31,0.05)_5px_0px_15px] flex-col py-lg px-md z-40">
+<div class="flex items-center gap-sm mb-xl">
+<div class="w-10 h-10 rounded-lg bg-gradient-to-br from-electric-aura-start to-electric-aura-end flex items-center justify-center text-on-primary font-headline-sm">Z</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed">Zephflow</h1>
+<p class="font-caption text-caption text-on-surface-variant">AI Orchestration</p>
+</div>
+</div>
+
+<div class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-sm py-sm px-md rounded-lg text-primary dark:text-primary-fixed font-bold border-r-4 border-electric-aura-start bg-surface-container-low" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+                Projects
+            </a>
+<a class="flex items-center gap-sm py-sm px-md rounded-lg text-on-secondary-container dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-container transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+                Agents
+            </a>
+<a class="flex items-center gap-sm py-sm px-md rounded-lg text-on-secondary-container dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-container transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+                Workflow
+            </a>
+<a class="flex items-center gap-sm py-sm px-md rounded-lg text-on-secondary-container dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-container transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">cloud_queue</span>
+                Cloud
+            </a>
+<a class="flex items-center gap-sm py-sm px-md rounded-lg text-on-secondary-container dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-container transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">data_usage</span>
+                Usage
+            </a>
+</div>
+<div class="mt-auto flex flex-col gap-xs pt-md border-t border-glass-border">
+<a class="flex items-center gap-sm py-sm px-md rounded-lg text-on-secondary-container dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-container transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-sm py-sm px-md rounded-lg text-on-secondary-container dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-container transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+                Support
+            </a>
+</div>
+</nav>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-30 bg-glass-surface dark:bg-surface-container-low backdrop-blur-[30px] border-b border-glass-border shadow-[rgba(29,29,31,0.05)_0px_2px_10px] flex justify-between items-center h-20 px-xl">
+<div class="md:hidden font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed">
+                Zephflow
+            </div>
+<div class="hidden md:flex items-center gap-sm bg-surface-container-lowest rounded-full px-md py-sm border border-glass-border w-96 shadow-[rgba(29,29,31,0.05)_0px_2px_8px] focus-within:ring-2 focus-within:ring-electric-aura-start transition-all">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-body-md text-primary placeholder-on-surface-variant outline-none" placeholder="Search commands, projects, agents..." type="text">
+</div>
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border-2 border-glass-surface overflow-hidden cursor-pointer shadow-sm">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A high-quality, professional headshot of a person looking directly at the camera. The lighting is soft and natural, highlighting a clean, modern aesthetic suitable for a tech or design professional's profile picture. The background is a subtle, unobtrusive light neutral tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDthD3BpbJ1E5Ud9y9mZteGKpWqzr09WYfCxjI7CQBtPQVnm7zMpQHu-h7RaNgV3p6ELdeagz6oZGUzayg02Q0g2FSamSffLRQMUkfX6_ajB6Wa-c5uOWqmJtnNloA3ERhNW879KrPECUmy70u0cDlB-8glbLZrJ1UXdWg3RAWaA4hLnJp-Z3Jb_ZVv-9W1M18YgWPM42MuTp2yDoGsLwbv61228TqT5zERq2UQy5yUg2t4JBOkJsjVklU_5mXhEsu68qvxhxGL8QY">
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="flex-1 overflow-y-auto p-md md:p-xl scroll-smooth">
+<div class="max-w-[1200px] mx-auto">
+<!-- Project Header -->
+<div class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<div class="flex items-center gap-sm mb-xs">
+<span class="px-sm py-xs rounded-full bg-emerald-pulse-start/10 text-emerald-pulse-start font-label-caps text-label-caps border border-emerald-pulse-start/20 flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-emerald-pulse-start animate-pulse"></span>
+                                ACTIVE
+                            </span>
+<span class="text-on-surface-variant font-caption text-caption">Updated 2h ago</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-primary mb-sm tracking-tight">E-Commerce Q3 Scaling</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl">Orchestrating infrastructure upgrades, data pipelines, and UI refinements to handle anticipated holiday traffic spikes and inventory expansion.</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm rounded-lg bg-glass-surface border border-glass-border text-primary font-body-md hover:bg-surface-container-high transition-all flex items-center gap-xs shadow-[rgba(29,29,31,0.05)_0px_2px_8px]">
+<span class="material-symbols-outlined text-[18px]">share</span>
+                            Share
+                        </button>
+<button class="px-md py-sm rounded-lg bg-glass-surface border border-glass-border text-primary font-body-md hover:bg-surface-container-high transition-all flex items-center gap-xs shadow-[rgba(29,29,31,0.05)_0px_2px_8px]">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+                            Manage
+                        </button>
+</div>
+</div>
+<!-- Two Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Tasks -->
+<div class="lg:col-span-7 flex flex-col gap-md">
+<div class="flex items-center justify-between mb-sm">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-primary">Recent Tasks</h3>
+<button class="text-electric-aura-start font-body-md hover:underline flex items-center gap-xs">
+                                View All
+                                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Task Card 1 (Running) -->
+<div class="bg-glass-surface border border-[rgba(255,255,255,0.4)] rounded-xl p-md shadow-[rgba(29,29,31,0.05)_0px_8px_24px] backdrop-blur-[30px] relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-electric-aura-start to-electric-aura-end"></div>
+<div class="flex justify-between items-start mb-md">
+<div>
+<h4 class="font-headline-sm text-[20px] font-semibold text-primary mb-xs">API Integration Phase 2</h4>
+<p class="font-caption text-caption text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">smart_toy</span>
+                                        Data Integrator Agent
+                                    </p>
+</div>
+<span class="px-sm py-xs rounded-full bg-electric-aura-start/10 text-electric-aura-start font-label-caps text-[10px] border border-electric-aura-start/20 flex items-center gap-xs">
+<span class="material-symbols-outlined text-[12px] animate-spin">autorenew</span>
+                                    RUNNING
+                                </span>
+</div>
+<div class="mb-sm">
+<div class="flex justify-between font-caption text-caption text-on-surface-variant mb-xs">
+<span class="">Syncing inventory endpoints...</span>
+<span class="">65%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-electric-aura-start to-electric-aura-end w-[65%] rounded-full relative">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMSI+PC9yZWN0Pgo8cGF0aCBkPSJNMCA4TDggMFpNMCAwTDggOFoiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMSIgc3Ryb2tlLXdpZHRoPSIxIj48L3BhdGg+Cjwvc3ZnPg==')] opacity-30 animate-[slide_1s_linear_infinite]"></div>
+</div>
+</div>
+</div>
+<style>
+                                @keyframes slide { from { background-position: 0 0; } to { background-position: 8px 0; } }
+                            </style>
+</div>
+<!-- Task Card 2 (Completed) -->
+<div class="bg-glass-surface border border-[rgba(255,255,255,0.4)] rounded-xl p-md shadow-[rgba(29,29,31,0.05)_0px_8px_24px] backdrop-blur-[30px] hover:bg-surface-container-lowest transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h4 class="font-headline-sm text-[20px] font-semibold text-primary mb-xs">Data Scraper Refactor</h4>
+<p class="font-caption text-caption text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">smart_toy</span>
+                                        Code Architect Agent
+                                    </p>
+</div>
+<span class="px-sm py-xs rounded-full bg-emerald-pulse-start/10 text-emerald-pulse-start font-label-caps text-[10px] border border-emerald-pulse-start/20 flex items-center gap-xs">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+                                    COMPLETED
+                                </span>
+</div>
+<div>
+<div class="flex justify-between font-caption text-caption text-on-surface-variant mb-xs">
+<span class="">All tests passed. PR merged.</span>
+<span class="">100%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-emerald-pulse-start w-full rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Task Card 3 (Failed) -->
+<div class="bg-glass-surface border border-[rgba(255,255,255,0.4)] rounded-xl p-md shadow-[rgba(29,29,31,0.05)_0px_8px_24px] backdrop-blur-[30px] hover:bg-surface-container-lowest transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h4 class="font-headline-sm text-[20px] font-semibold text-primary mb-xs">UI Component Lib Update</h4>
+<p class="font-caption text-caption text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">smart_toy</span>
+                                        Frontend Bot
+                                    </p>
+</div>
+<span class="px-sm py-xs rounded-full bg-error/10 text-error font-label-caps text-[10px] border border-error/20 flex items-center gap-xs">
+<span class="material-symbols-outlined text-[12px]">error</span>
+                                    FAILED
+                                </span>
+</div>
+<div>
+<div class="flex justify-between font-caption text-caption text-error mb-xs">
+<span class="">Dependency conflict in package.json (Line 42)</span>
+<span class="">Failed at 30%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error w-[30%] rounded-full opacity-80"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Create New Task -->
+<div class="lg:col-span-5 flex flex-col gap-sm">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-primary mb-sm">Create New Task</h3>
+<div class="bg-glass-surface border border-[rgba(255,255,255,0.4)] rounded-xl p-lg shadow-[rgba(29,29,31,0.05)_0px_12px_32px] backdrop-blur-[30px] flex flex-col h-full">
+<!-- Input Area -->
+<div class="flex-1 bg-[#FAF9F5]/50 border border-glass-border rounded-2xl p-md focus-within:border-electric-aura-start focus-within:ring-2 focus-within:ring-electric-aura-start/20 transition-all mb-md relative group">
+<textarea class="w-full h-32 bg-transparent border-none focus:ring-0 text-body-lg font-body-lg text-primary placeholder-on-surface-variant resize-none outline-none" placeholder="Describe the task you want to orchestrate..."></textarea>
+<div class="absolute bottom-md left-md right-md flex justify-between items-center">
+<div class="flex items-center gap-sm">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors tooltip-trigger" title="Attach Files">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+<div class="h-4 w-px bg-glass-border mx-xs"></div>
+<button class="px-sm py-xs rounded-full bg-surface-container-lowest border border-glass-border text-caption font-caption text-on-surface-variant hover:border-electric-aura-start hover:text-primary transition-colors flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-electric-aura-start"></span>
+                                            GPT-4o
+                                            <span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+<button class="w-10 h-10 rounded-full bg-gradient-to-br from-sunset-vibe-start to-sunset-vibe-end text-on-primary flex items-center justify-center shadow-[rgba(249,115,22,0.3)_0px_4px_12px] hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px] ml-1">send</span>
+</button>
+</div>
+</div>
+<!-- Workflow Chips -->
+<div>
+<p class="font-caption text-caption text-on-surface-variant mb-sm">Quick Workflows</p>
+<div class="flex flex-wrap gap-sm">
+<button class="px-md py-xs rounded-full bg-electric-aura-start/10 text-electric-aura-start font-caption text-caption hover:bg-electric-aura-start/20 transition-colors border border-electric-aura-start/20">
+                                        Auto
+                                    </button>
+<button class="px-md py-xs rounded-full bg-sunset-vibe-start/10 text-sunset-vibe-start font-caption text-caption hover:bg-sunset-vibe-start/20 transition-colors border border-sunset-vibe-start/20">
+                                        Fix a bug
+                                    </button>
+<button class="px-md py-xs rounded-full bg-emerald-pulse-start/10 text-emerald-pulse-start font-caption text-caption hover:bg-emerald-pulse-start/20 transition-colors border border-emerald-pulse-start/20">
+                                        Spec first
+                                    </button>
+<button class="px-md py-xs rounded-full bg-surface-variant text-on-surface-variant font-caption text-caption hover:bg-surface-dim transition-colors border border-glass-border">
+                                        Requirements first
+                                    </button>
+<button class="px-md py-xs rounded-full bg-surface-variant text-on-surface-variant font-caption text-caption hover:bg-surface-dim transition-colors border border-glass-border">
+                                        Multi-model
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+
+</body></html>

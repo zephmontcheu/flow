@@ -1,35 +1,67 @@
 import os
+from pathlib import Path
 from typing import Any
 
 import git
 
+from src.core.config import settings
 from src.models.db_models import RepositoryConfig
+
+_ALLOWED_URL_SCHEMES = ("https://", "http://")
 
 
 class RepositoryManager:
+    # ------------------------------------------------------------------
+    # Security helpers
+    # ------------------------------------------------------------------
+
+    @staticmethod
+    def _validate_clone_url(url: str) -> None:
+        """Reject URL schemes that can lead to SSRF or command injection."""
+        if not any(url.startswith(scheme) for scheme in _ALLOWED_URL_SCHEMES):
+            raise ValueError(
+                "Invalid repository URL: only https:// and http:// are allowed."
+            )
+
+    @staticmethod
+    def _validate_local_path(local_path: str) -> Path:
+        """Resolve local_path and ensure it is inside the repos jail directory."""
+        repos_root = Path(settings.REPOS_DIR).resolve()
+        resolved = (repos_root / local_path).resolve()
+        if not str(resolved).startswith(str(repos_root)):
+            raise ValueError(
+                "Invalid local_path: path escapes the repository workspace."
+            )
+        return resolved
+
     def get_repo(self, local_path: str) -> git.Repo:
         if not os.path.exists(local_path):
             raise FileNotFoundError(f"Path '{local_path}' does not exist.")
         return git.Repo(local_path)
 
     def clone(self, url: str, local_path: str, branch: str | None = None) -> git.Repo:
-        if os.path.exists(local_path):
-            if os.path.exists(os.path.join(local_path, ".git")):
-                repo = self.get_repo(local_path)
+        # Security: validate URL scheme (prevent SSRF / ext:: injection)
+        self._validate_clone_url(url)
+        # Security: jail local_path to repos workspace directory
+        resolved_path = str(self._validate_local_path(local_path))
+
+        if os.path.exists(resolved_path):
+            if os.path.exists(os.path.join(resolved_path, ".git")):
+                repo = self.get_repo(resolved_path)
                 if branch:
                     try:
-                        self.checkout_branch(local_path, branch)
+                        self.checkout_branch(resolved_path, branch)
                     finally:
                         repo.close()
-                return self.get_repo(local_path)
+                return self.get_repo(resolved_path)
             else:
                 raise FileExistsError(
-                    f"Path '{local_path}' exists but is not a valid Git repository."
+                    f"Path '{resolved_path}' exists but is not a valid Git repository."
                 )
 
         if branch:
-            return git.Repo.clone_from(url, local_path, branch=branch)
-        return git.Repo.clone_from(url, local_path)
+            return git.Repo.clone_from(url, resolved_path, branch=branch)
+        return git.Repo.clone_from(url, resolved_path)
 
     def sync(self, config: RepositoryConfig) -> git.Repo:
         repo = self.clone(config.url, config.local_path, config.branch)

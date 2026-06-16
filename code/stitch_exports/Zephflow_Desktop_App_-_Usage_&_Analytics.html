@@ -1,0 +1,485 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Zephflow - Usage &amp; Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f7f3f2",
+                        "tertiary-fixed-dim": "#cec4c2",
+                        "on-secondary-container": "#626360",
+                        "primary-fixed-dim": "#c8c6c8",
+                        "emerald-pulse-end": "#14B8A6",
+                        "inverse-on-surface": "#f4f0ef",
+                        "glass-surface": "rgba(255, 255, 255, 0.7)",
+                        "emerald-pulse-start": "#10B981",
+                        "tertiary": "#040302",
+                        "on-tertiary-fixed": "#1f1a19",
+                        "primary-container": "#1d1d1f",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#c8c6c8",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fdf8f8",
+                        "electric-aura-end": "#A855F7",
+                        "primary-fixed": "#e4e2e4",
+                        "glass-border": "rgba(255, 255, 255, 0.4)",
+                        "secondary-fixed-dim": "#c7c7c3",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#464744",
+                        "surface-bright": "#fdf8f8",
+                        "muted-slate": "#6B7280",
+                        "surface-tint": "#5f5e60",
+                        "surface-dim": "#ddd9d9",
+                        "tertiary-fixed": "#ebe0de",
+                        "outline": "#77767b",
+                        "surface-container-highest": "#e5e2e1",
+                        "sunset-vibe-end": "#EC4899",
+                        "secondary": "#5e5f5c",
+                        "on-secondary-fixed": "#1b1c1a",
+                        "sunset-vibe-start": "#F97316",
+                        "on-error": "#ffffff",
+                        "electric-aura-start": "#2A81FF",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e5e2e1",
+                        "on-primary-fixed-variant": "#474649",
+                        "inverse-surface": "#313030",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#1b1b1d",
+                        "surface-container": "#f1edec",
+                        "primary": "#030304",
+                        "secondary-fixed": "#e3e2df",
+                        "on-surface-variant": "#46464a",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c7c6ca",
+                        "on-tertiary-container": "#8c8382",
+                        "surface-container-high": "#ebe7e7",
+                        "secondary-container": "#e0e0dc",
+                        "on-tertiary-fixed-variant": "#4c4544",
+                        "on-surface": "#1c1b1b",
+                        "on-background": "#1c1b1b",
+                        "tertiary-container": "#211c1b",
+                        "on-primary-container": "#868587",
+                        "surface": "#fdf8f8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "4xl": "2rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "md": "24px",
+                        "xl": "64px",
+                        "sm": "12px",
+                        "lg": "40px",
+                        "container-max": "1200px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "caption": ["Inter"],
+                        "display-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "caption": ["13px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}],
+                        "display-mobile": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display": ["80px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #FAF9F5;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(42, 129, 255, 0.03) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.03) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 0.5px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 30px rgba(29, 29, 31, 0.05);
+        }
+        
+        .donut-segment-1 { stroke-dasharray: 60 100; stroke-dashoffset: 0; stroke: url(#gradient-electric); }
+        .donut-segment-2 { stroke-dasharray: 25 100; stroke-dashoffset: -60; stroke: url(#gradient-emerald); }
+        .donut-segment-3 { stroke-dasharray: 15 100; stroke-dashoffset: -85; stroke: url(#gradient-sunset); }
+        
+        .donut-chart circle {
+            fill: transparent;
+            stroke-width: 8;
+            transform-origin: 50% 50%;
+            transform: rotate(-90deg);
+            transition: all 0.5s ease-in-out;
+        }
+        
+        .progress-bar-bg {
+            background-color: rgba(250, 249, 245, 0.5);
+            border-radius: 9999px;
+            overflow: hidden;
+            height: 6px;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="text-on-surface font-body-md min-h-screen flex">
+<!-- SVG Gradients -->
+<svg aria-hidden="true" focusable="false" style="width:0;height:0;position:absolute;">
+<defs>
+<linearGradient id="gradient-electric" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#2A81FF"></stop>
+<stop offset="100%" stop-color="#A855F7"></stop>
+</linearGradient>
+<linearGradient id="gradient-emerald" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#10B981"></stop>
+<stop offset="100%" stop-color="#14B8A6"></stop>
+</linearGradient>
+<linearGradient id="gradient-sunset" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#F97316"></stop>
+<stop offset="100%" stop-color="#EC4899"></stop>
+</linearGradient>
+</defs>
+</svg>
+<!-- SideNavBar -->
+<nav class="bg-glass-surface/70 w-[280px] h-screen fixed left-0 top-0 backdrop-blur-[30px] border-r border-glass-border shadow-[0_4px_30px_rgba(29,29,31,0.05)] flex flex-col py-8 px-6 z-40 hidden md:flex">
+<!-- Header -->
+<div class="flex items-center gap-4 mb-10">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-electric-aura-start to-electric-aura-end flex items-center justify-center shadow-lg shadow-electric-aura-start/20">
+<span class="material-symbols-outlined text-white font-medium" style="font-variation-settings: &quot;FILL&quot; 1;">cloud_sync</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold bg-clip-text text-transparent bg-gradient-to-r from-electric-aura-start to-electric-aura-end tracking-tight">Zephflow</h1>
+<p class="font-caption text-caption text-on-surface-variant">AI Orchestration</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full mb-8 py-3 px-4 rounded-xl bg-gradient-to-r from-electric-aura-start to-electric-aura-end text-white font-body-md font-medium shadow-lg shadow-electric-aura-start/20 hover:shadow-xl hover:shadow-electric-aura-start/30 transition-all active:scale-95 duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+            New Agent
+        </button>
+<!-- Main Nav -->
+<div class="flex-1 space-y-2"><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-secondary-container hover:bg-surface-container-high/50 transition-all font-body-md text-body-md group" href="#"><span class="material-symbols-outlined group-hover:text-primary transition-colors">folder_open</span><span class="group-hover:text-primary transition-colors">Projects</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-secondary-container hover:bg-surface-container-high/50 transition-all font-body-md text-body-md group" href="#"><span class="material-symbols-outlined group-hover:text-primary transition-colors">smart_toy</span><span class="group-hover:text-primary transition-colors">Agents</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-secondary-container hover:bg-surface-container-high/50 transition-all font-body-md text-body-md group" href="#"><span class="material-symbols-outlined group-hover:text-primary transition-colors">account_tree</span><span class="group-hover:text-primary transition-colors">Workflow</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-surface-container-high/50 text-primary font-bold border-r-2 border-primary font-body-md text-body-md shadow-sm" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">cloud</span><span class="">Cloud</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-secondary-container hover:bg-surface-container-high/50 transition-all font-body-md text-body-md group" href="#"><span class="material-symbols-outlined group-hover:text-primary transition-colors">bar_chart</span><span class="group-hover:text-primary transition-colors">Usage</span></a></div>
+<!-- Footer Nav -->
+<div class="mt-auto space-y-2 pt-6 border-t border-glass-border">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-secondary-container hover:bg-surface-container-high/50 transition-all font-body-md text-body-md group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">settings</span>
+<span class="group-hover:text-primary transition-colors">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-secondary-container hover:bg-surface-container-high/50 transition-all font-body-md text-body-md group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">help_outline</span>
+<span class="group-hover:text-primary transition-colors">Help</span>
+</a>
+<!-- User Profile Snippet -->
+<div class="mt-4 flex items-center gap-3 px-4 py-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-glass-border flex-shrink-0">
+<!-- Placeholder avatar -->
+<div class="w-full h-full bg-gradient-to-tr from-sunset-vibe-start to-sunset-vibe-end flex items-center justify-center text-white font-bold text-xs">AM</div>
+</div>
+<div class="overflow-hidden">
+<p class="font-body-md text-body-md font-medium truncate text-primary">Alex Mercer</p>
+<p class="font-caption text-caption text-on-surface-variant truncate">Pro Plan</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 md:ml-[280px] flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-background/80 backdrop-blur-md fixed top-0 right-0 left-0 md:left-[280px] h-16 z-30 flex items-center justify-between px-gutter border-b border-glass-border/50">
+<!-- Mobile Menu / Search -->
+<div class="flex items-center gap-4 flex-1">
+<button class="md:hidden text-on-surface-variant p-2 rounded-lg hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="relative w-full max-w-md hidden sm:block focus-within:ring-2 focus-within:ring-electric-aura-start rounded-xl transition-shadow">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low/50 border border-glass-border rounded-xl py-2 pl-10 pr-4 font-body-md text-body-md text-primary placeholder:text-on-surface-variant focus:outline-none focus:bg-white/80 transition-colors" placeholder="Search analytics..." type="text">
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container-high relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-sunset-vibe-end rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container-high hidden sm:block">
+<span class="material-symbols-outlined">history</span>
+</button>
+<div class="h-6 w-[1px] bg-glass-border mx-1 hidden sm:block"></div>
+<button class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors hidden sm:block">Support</button>
+<button class="px-4 py-2 rounded-lg border border-glass-border bg-white/70 hover:bg-white text-primary font-body-md text-body-md font-medium transition-all shadow-sm">Deploy</button>
+</div>
+</header>
+<!-- Canvas Workspace -->
+<main class="flex-1 pt-24 pb-12 px-gutter xl:px-xl max-w-container-max mx-auto w-full">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+<div>
+<h2 class="font-headline-md text-headline-md font-bold tracking-tight text-primary">Usage &amp; Analytics</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Monitor your orchestrator's performance and compute costs.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="glass-card rounded-xl px-4 py-2 flex items-center gap-2 cursor-pointer hover:bg-white/90 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">calendar_month</span>
+<span class="font-body-md text-body-md font-medium">Last 30 Days</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">expand_more</span>
+</div>
+<button class="px-4 py-2 rounded-xl bg-white/70 border border-glass-border hover:bg-white shadow-sm transition-all flex items-center gap-2 group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors text-sm">download</span>
+<span class="font-body-md text-body-md font-medium">Export</span>
+</button>
+</div>
+</div>
+<!-- Row 1: Summary Cards (Bento Grid) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Total Tokens -->
+<div class="glass-card rounded-3xl p-lg relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-32 h-32 bg-electric-aura-start/10 rounded-full blur-2xl group-hover:bg-electric-aura-start/20 transition-all duration-500"></div>
+<div class="flex justify-between items-start mb-6 relative z-10">
+<div class="w-10 h-10 rounded-xl bg-surface-container-low border border-glass-border flex items-center justify-center">
+<span class="material-symbols-outlined text-electric-aura-start">data_usage</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low border border-glass-border font-label-caps text-label-caps text-on-surface-variant">
+                            IN + OUT
+                        </span>
+</div>
+<div class="relative z-10">
+<p class="font-caption text-caption text-on-surface-variant mb-1">Total Tokens Processed</p>
+<h3 class="font-display-mobile text-display-mobile font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-surface-tint">42.8M</h3>
+<div class="mt-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-electric-aura-start text-sm">trending_up</span>
+<span class="font-caption text-caption text-on-surface-variant">+12.4% from last period</span>
+</div>
+</div>
+</div>
+<!-- Estimated Spend -->
+<div class="glass-card rounded-3xl p-lg relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-32 h-32 bg-emerald-pulse-start/10 rounded-full blur-2xl group-hover:bg-emerald-pulse-start/20 transition-all duration-500"></div>
+<div class="flex justify-between items-start mb-6 relative z-10">
+<div class="w-10 h-10 rounded-xl bg-surface-container-low border border-glass-border flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-pulse-start">payments</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-pulse-start/10 text-emerald-pulse-start font-label-caps text-label-caps border border-emerald-pulse-start/20">
+                            ON TRACK
+                        </span>
+</div>
+<div class="relative z-10">
+<p class="font-caption text-caption text-on-surface-variant mb-1">Estimated Spend</p>
+<h3 class="font-display-mobile text-display-mobile font-extrabold tracking-tight text-primary">$845<span class="text-headline-sm font-medium text-outline">.20</span></h3>
+<div class="mt-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-pulse-start text-sm">trending_down</span>
+<span class="font-caption text-caption text-on-surface-variant">-5.2% cost optimization</span>
+</div>
+</div>
+</div>
+<!-- Most Active Model -->
+<div class="glass-card rounded-3xl p-lg relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-32 h-32 bg-sunset-vibe-start/10 rounded-full blur-2xl group-hover:bg-sunset-vibe-start/20 transition-all duration-500"></div>
+<div class="flex justify-between items-start mb-6 relative z-10">
+<div class="w-10 h-10 rounded-xl bg-surface-container-low border border-glass-border flex items-center justify-center">
+<span class="material-symbols-outlined text-sunset-vibe-start">psychology</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sunset-vibe-start/10 text-sunset-vibe-start font-label-caps text-label-caps border border-sunset-vibe-start/20">
+                            PEAK LOAD
+                        </span>
+</div>
+<div class="relative z-10">
+<p class="font-caption text-caption text-on-surface-variant mb-1">Most Active Model</p>
+<h3 class="font-headline-lg text-headline-lg font-bold tracking-tight text-primary mb-2">GPT-4o</h3>
+<div class="mt-2 flex items-center gap-2">
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-sunset-vibe-start to-sunset-vibe-end w-[65%] h-full rounded-full"></div>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant whitespace-nowrap">65% OF LOAD</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 2 & 3: Asymmetric Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Model Consumption Breakdown (Spans 2 columns) -->
+<div class="glass-card rounded-3xl p-lg lg:col-span-2 flex flex-col">
+<div class="flex justify-between items-end mb-6 border-b border-glass-border pb-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-primary">Model Consumption</h3>
+<p class="font-caption text-caption text-on-surface-variant mt-1">Detailed breakdown of token usage by model and provider.</p>
+</div>
+<button class="text-electric-aura-start font-caption text-caption hover:underline">View Raw Logs</button>
+</div>
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-glass-border text-on-surface-variant font-label-caps text-label-caps">
+<th class="py-3 font-medium">Model</th>
+<th class="py-3 font-medium">Provider</th>
+<th class="py-3 font-medium">Tokens In</th>
+<th class="py-3 font-medium">Tokens Out</th>
+<th class="py-3 font-medium text-right">Est. Cost</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md">
+<!-- Row 1 -->
+<tr class="border-b border-glass-border/50 hover:bg-white/30 transition-colors">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-surface">psychology</span>
+</div>
+<span class="font-medium text-primary">GPT-4o</span>
+</div>
+</td>
+<td class="py-4 text-on-surface-variant">OpenAI</td>
+<td class="py-4">
+<div class="flex flex-col gap-1 w-24">
+<span class="text-primary font-medium">18.2M</span>
+<div class="progress-bar-bg"><div class="progress-bar-fill bg-gradient-to-r from-electric-aura-start to-electric-aura-end" style="width: 80%"></div></div>
+</div>
+</td>
+<td class="py-4">
+<div class="flex flex-col gap-1 w-24">
+<span class="text-primary font-medium">6.4M</span>
+<div class="progress-bar-bg"><div class="progress-bar-fill bg-gradient-to-r from-electric-aura-start to-electric-aura-end" style="width: 45%"></div></div>
+</div>
+</td>
+<td class="py-4 text-right font-medium text-primary">$452.80</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-glass-border/50 hover:bg-white/30 transition-colors">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-surface">neurology</span>
+</div>
+<span class="font-medium text-primary">Claude 3.5 Sonnet</span>
+</div>
+</td>
+<td class="py-4 text-on-surface-variant">Anthropic</td>
+<td class="py-4">
+<div class="flex flex-col gap-1 w-24">
+<span class="text-primary font-medium">12.5M</span>
+<div class="progress-bar-bg"><div class="progress-bar-fill bg-gradient-to-r from-emerald-pulse-start to-emerald-pulse-end" style="width: 55%"></div></div>
+</div>
+</td>
+<td class="py-4">
+<div class="flex flex-col gap-1 w-24">
+<span class="text-primary font-medium">4.1M</span>
+<div class="progress-bar-bg"><div class="progress-bar-fill bg-gradient-to-r from-emerald-pulse-start to-emerald-pulse-end" style="width: 30%"></div></div>
+</div>
+</td>
+<td class="py-4 text-right font-medium text-primary">$285.50</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-white/30 transition-colors">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-surface">memory</span>
+</div>
+<span class="font-medium text-primary">Llama 3 (8B)</span>
+</div>
+</td>
+<td class="py-4 text-on-surface-variant">Meta (Local)</td>
+<td class="py-4">
+<div class="flex flex-col gap-1 w-24">
+<span class="text-primary font-medium">28.4M</span>
+<div class="progress-bar-bg"><div class="progress-bar-fill bg-outline-variant" style="width: 95%"></div></div>
+</div>
+</td>
+<td class="py-4">
+<div class="flex flex-col gap-1 w-24">
+<span class="text-primary font-medium">14.2M</span>
+<div class="progress-bar-bg"><div class="progress-bar-fill bg-outline-variant" style="width: 85%"></div></div>
+</div>
+</td>
+<td class="py-4 text-right font-medium text-emerald-pulse-start">$0.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Provider Distribution (Donut Chart) -->
+<div class="glass-card rounded-3xl p-lg flex flex-col items-center justify-center">
+<div class="w-full flex justify-between items-start mb-8">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-primary">Provider Distribution</h3>
+<span class="material-symbols-outlined text-on-surface-variant">pie_chart</span>
+</div>
+<!-- Visual Chart Container -->
+<div class="relative w-48 h-48 mb-8">
+<svg class="w-full h-full donut-chart" viewBox="0 0 42 42">
+<!-- Background ring -->
+<circle cx="21" cy="21" fill="transparent" r="15.91549430918954" stroke="#f1edec" stroke-width="8"></circle>
+<!-- Segments -->
+<circle class="donut-segment-1" cx="21" cy="21" r="15.91549430918954"></circle>
+<circle class="donut-segment-2" cx="21" cy="21" r="15.91549430918954"></circle>
+<circle class="donut-segment-3" cx="21" cy="21" r="15.91549430918954"></circle>
+</svg>
+<!-- Center content -->
+<div class="absolute inset-0 flex flex-col items-center justify-center rounded-full bg-white/30 backdrop-blur-sm m-4 shadow-inner">
+<span class="font-caption text-caption text-on-surface-variant">Total Spend</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">$845</span>
+</div>
+</div>
+<!-- Legend -->
+<div class="w-full space-y-3">
+<div class="flex items-center justify-between p-3 rounded-xl hover:bg-white/50 transition-colors border border-transparent hover:border-glass-border">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-gradient-to-r from-electric-aura-start to-electric-aura-end"></div>
+<span class="font-body-md text-body-md font-medium text-primary">OpenAI</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant">60%</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-xl hover:bg-white/50 transition-colors border border-transparent hover:border-glass-border">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-gradient-to-r from-emerald-pulse-start to-emerald-pulse-end"></div>
+<span class="font-body-md text-body-md font-medium text-primary">Anthropic</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant">25%</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-xl hover:bg-white/50 transition-colors border border-transparent hover:border-glass-border">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-gradient-to-r from-sunset-vibe-start to-sunset-vibe-end"></div>
+<span class="font-body-md text-body-md font-medium text-primary">Google</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant">15%</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+
+</body></html>

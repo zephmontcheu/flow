@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Zephflow - Autonomous Ecosystem</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "muted-slate": "#6B7280",
+                        "on-tertiary-fixed": "#1f1a19",
+                        "surface-container-low": "#f7f3f2",
+                        "primary-fixed": "#e4e2e4",
+                        "primary": "#030304",
+                        "on-error-container": "#93000a",
+                        "glass-surface": "rgba(255, 255, 255, 0.7)",
+                        "on-surface": "#1c1b1b",
+                        "secondary": "#5e5f5c",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#c7c7c3",
+                        "on-tertiary-container": "#8c8382",
+                        "on-primary-fixed-variant": "#474649",
+                        "emerald-pulse-start": "#10B981",
+                        "electric-aura-end": "#A855F7",
+                        "tertiary": "#040302",
+                        "on-secondary": "#ffffff",
+                        "surface": "#fdf8f8",
+                        "primary-container": "#1d1d1f",
+                        "electric-aura-start": "#2A81FF",
+                        "surface-dim": "#ddd9d9",
+                        "secondary-container": "#e0e0dc",
+                        "inverse-surface": "#313030",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c7c6ca",
+                        "on-tertiary-fixed-variant": "#4c4544",
+                        "on-surface-variant": "#46464a",
+                        "tertiary-container": "#211c1b",
+                        "on-secondary-fixed": "#1b1c1a",
+                        "on-secondary-fixed-variant": "#464744",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#1b1b1d",
+                        "tertiary-fixed": "#ebe0de",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface-tint": "#5f5e60",
+                        "surface-bright": "#fdf8f8",
+                        "primary-fixed-dim": "#c8c6c8",
+                        "outline": "#77767b",
+                        "sunset-vibe-end": "#EC4899",
+                        "background": "#fdf8f8",
+                        "surface-variant": "#e5e2e1",
+                        "on-secondary-container": "#626360",
+                        "glass-border": "rgba(255, 255, 255, 0.4)",
+                        "on-primary-container": "#868587",
+                        "emerald-pulse-end": "#14B8A6",
+                        "inverse-on-surface": "#f4f0ef",
+                        "surface-container-high": "#ebe7e7",
+                        "tertiary-fixed-dim": "#cec4c2",
+                        "surface-container": "#f1edec",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#c8c6c8",
+                        "secondary-fixed": "#e3e2df",
+                        "on-error": "#ffffff",
+                        "sunset-vibe-start": "#F97316",
+                        "on-background": "#1c1b1b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "40px",
+                        "container-max": "1200px",
+                        "xl": "64px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-mobile": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "caption": ["13px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "display": ["80px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 0.5px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(29, 29, 31, 0.05);
+        }
+
+        .active-agent-border {
+            position: relative;
+        }
+        .active-agent-border::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(to right, theme('colors.electric-aura-start'), theme('colors.electric-aura-end'));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .os-controls:hover .os-close { background-color: #ff5f56; }
+        .os-controls:hover .os-minimize { background-color: #ffbd2e; }
+        .os-controls:hover .os-maximize { background-color: #27c93f; }
+    </style>
+</head>
+<body class="h-screen w-full overflow-hidden text-on-surface antialiased flex flex-col">
+<!-- OS Window Title Bar -->
+<div class="h-10 w-full flex items-center justify-between px-md flex-shrink-0 z-50 bg-background/50 backdrop-blur-sm">
+<div class="flex items-center gap-2 os-controls group">
+<button class="w-3 h-3 rounded-full bg-outline-variant transition-colors duration-200 os-close"></button>
+<button class="w-3 h-3 rounded-full bg-outline-variant transition-colors duration-200 os-minimize"></button>
+<button class="w-3 h-3 rounded-full bg-outline-variant transition-colors duration-200 os-maximize"></button>
+</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant text-center absolute left-1/2 -translate-x-1/2">
+            Zephflow Ecosystem
+        </div>
+<div></div>
+</div>
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-[80px] md:w-[280px] flex-shrink-0 flex flex-col bg-surface border-r border-surface-variant transition-all duration-300">
+<div class="p-lg flex items-center justify-center md:justify-start gap-sm">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-electric-aura-start to-electric-aura-end flex items-center justify-center text-on-primary font-bold">Z</div>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-primary hidden md:block">Zephflow</span>
+</div>
+<nav class="flex-1 px-sm py-md space-y-2">
+<a class="flex items-center gap-sm px-md py-sm rounded-lg bg-primary-container text-on-primary-container group transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-electric-aura-start" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-body-md text-body-md font-medium hidden md:block">Canvas</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-secondary hover:bg-surface-container hover:text-primary group transition-all duration-200" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span class="font-body-md text-body-md font-medium hidden md:block">Projects</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-secondary hover:bg-surface-container hover:text-primary group transition-all duration-200" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-body-md text-body-md font-medium hidden md:block">Agents</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-secondary hover:bg-surface-container hover:text-primary group transition-all duration-200" href="#">
+<span class="material-symbols-outlined">cloud</span>
+<span class="font-body-md text-body-md font-medium hidden md:block">Cloud</span>
+</a>
+</nav>
+<div class="p-lg mt-auto">
+<div class="glass-panel p-sm rounded-xl flex items-center gap-sm hidden md:flex">
+<img alt="User Profile" class="w-10 h-10 rounded-full object-cover" data-alt="A close up portrait photo of a professional person in a sleek minimal environment, high contrast lighting, representing an intelligent ecosystem user." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFgLvCwrgBrRPfFIebgNjMeALNCCdD6_mWD8MqxVoXGzthTlK06qQSYXkHdmEecyIo9Fw4M2wZZMj68QKPg0CuhGLNAx_UJfMMbFPCFGbibOYC6Pw2Praskk9SOzG3MiG7je5D74IbYRnlxG-WcUJhmNbctSk4WN1c8Vy9cD0HHQJaZNYnU-Yu5LDSIISFXzoGiNbJtyvfksWe7jO_9PrZp5jurCFrZOK6gpnVaJA9p_sWulmsy_nAvcN7i5CJ2uDCuNb_FJrQ14o"/>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md font-semibold truncate">Alex R.</p>
+<p class="font-caption text-caption text-secondary truncate">Lead Architect</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 flex flex-col lg:flex-row relative bg-background overflow-hidden">
+<!-- Canvas Area -->
+<div class="flex-1 p-xl overflow-y-auto relative z-10">
+<header class="flex justify-between items-end mb-lg">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-xs">Project Alpha</h1>
+<p class="font-body-lg text-body-lg text-secondary">Multi-agent orchestration active.</p>
+</div>
+<button class="px-md py-sm rounded-lg bg-primary text-on-primary font-body-md text-body-md font-medium shadow-sm hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+                        New Agent
+                    </button>
+</header>
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-gutter">
+<!-- Agent Card: Designer -->
+<div class="glass-panel p-lg rounded-xl active-agent-border">
+<div class="flex items-start justify-between mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-electric-aura-start text-2xl">brush</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Design Agent</h3>
+<div class="flex items-center gap-1 mt-1">
+<div class="w-2 h-2 rounded-full bg-emerald-pulse-start animate-pulse"></div>
+<span class="font-caption text-caption text-emerald-pulse-start">Generating UI Tokens</span>
+</div>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-electric-aura-start/10 text-electric-aura-start font-label-caps text-label-caps">V 2.1</span>
+</div>
+<div class="bg-primary text-on-primary p-sm rounded-lg mb-md font-mono text-sm relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-electric-aura-start/20 to-transparent opacity-50"></div>
+<p class="relative z-10 text-emerald-pulse-end">&gt; Processing style constraints...</p>
+<p class="relative z-10">&gt; Extracting glassmorphism variables...</p>
+<p class="relative z-10">&gt; Emitting JSON config...</p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2 rounded-lg bg-surface text-primary font-body-md text-body-md border border-surface-variant hover:bg-surface-container transition-colors">Pause</button>
+<button class="flex-1 py-2 rounded-lg bg-gradient-to-r from-electric-aura-start to-electric-aura-end text-white font-body-md text-body-md shadow-sm hover:opacity-90 transition-opacity">Inject Config</button>
+</div>
+</div>
+<!-- Agent Card: Coder -->
+<div class="glass-panel p-lg rounded-xl">
+<div class="flex items-start justify-between mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-sunset-vibe-start text-2xl">code</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Code Agent</h3>
+<div class="flex items-center gap-1 mt-1">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></div>
+<span class="font-caption text-caption text-secondary">Awaiting Design Output</span>
+</div>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-variant text-secondary font-label-caps text-label-caps">IDLE</span>
+</div>
+<div class="space-y-sm mb-md">
+<div class="flex items-center justify-between text-caption font-caption text-secondary">
+<span>Dependencies</span>
+<span>12 loaded</span>
+</div>
+<div class="flex gap-2 flex-wrap">
+<span class="px-2 py-1 rounded-md bg-surface-variant text-xs text-on-surface-variant">React</span>
+<span class="px-2 py-1 rounded-md bg-surface-variant text-xs text-on-surface-variant">Tailwind</span>
+<span class="px-2 py-1 rounded-md bg-surface-variant text-xs text-on-surface-variant">Three.js</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="w-full py-2 rounded-lg bg-surface text-secondary font-body-md text-body-md border border-surface-variant cursor-not-allowed opacity-50">Execute Build</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar: Metrics -->
+<aside class="w-full lg:w-[320px] flex-shrink-0 bg-surface-container-lowest border-l border-surface-variant p-xl overflow-y-auto z-20">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-md">Ecosystem Status</h2>
+<div class="glass-panel p-md rounded-xl mb-lg">
+<h4 class="font-label-caps text-label-caps text-secondary mb-sm uppercase">Global Efficiency</h4>
+<div class="flex items-end gap-2 mb-2">
+<span class="font-display-mobile text-display-mobile text-primary">94%</span>
+<span class="text-emerald-pulse-start font-body-md text-body-md mb-2 flex items-center"><span class="material-symbols-outlined text-sm">trending_up</span> 2.1%</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5 mb-1">
+<div class="bg-gradient-to-r from-emerald-pulse-start to-emerald-pulse-end h-1.5 rounded-full" style="width: 94%"></div>
+</div>
+</div>
+<h3 class="font-body-lg text-body-lg font-semibold text-primary mb-sm">Activity Log</h3>
+<div class="relative border-l border-surface-variant ml-3 pl-4 space-y-md">
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-3 h-3 rounded-full bg-emerald-pulse-start ring-4 ring-background"></div>
+<p class="font-body-md text-body-md text-primary">Layout generated</p>
+<p class="font-caption text-caption text-secondary">2 mins ago • Design Agent</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-3 h-3 rounded-full bg-electric-aura-start ring-4 ring-background animate-pulse"></div>
+<p class="font-body-md text-body-md text-primary">Parsing style constraints</p>
+<p class="font-caption text-caption text-secondary">Just now • System</p>
+</div>
+<div class="relative opacity-50">
+<div class="absolute -left-[21px] top-1 w-3 h-3 rounded-full bg-secondary-fixed-dim ring-4 ring-background"></div>
+<p class="font-body-md text-body-md text-primary">Build initiated</p>
+<p class="font-caption text-caption text-secondary">Pending • Code Agent</p>
+</div>
+</div>
+</aside>
+<!-- Background Ambient Glow -->
+<div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-electric-aura-start/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
+<div class="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-sunset-vibe-end/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
+</main>
+</div>
+</body></html>

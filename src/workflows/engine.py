@@ -2,6 +2,7 @@ import logging
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from enum import Enum
+from pathlib import Path
 from typing import Any
 
 from sqlmodel import Session
@@ -10,7 +11,9 @@ from src.agents.developer import DeveloperAgent
 from src.agents.planner import PlannerAgent
 from src.agents.reviewer import ReviewerAgent
 from src.agents.spec_validator import SpecValidatorAgent
-from src.models.db_models import AgentTask, Workflow, WorkflowStep
+from src.agents.custom import CustomAgent
+from src.core.config import settings
+from src.models.db_models import Agent, AgentTask, Workflow, WorkflowStep
 from src.sandbox.local_sandbox import LocalSandbox
 
 logger = logging.getLogger(__name__)
@@ -22,6 +25,7 @@ class WorkflowType(str, Enum):
     FULL_SDD = "full_sdd"
     FIX_BUG = "fix_bug"
     REFACTOR = "refactor"
+    CUSTOM_TASK = "custom_task"
 
 
 class WorkflowStatus(str, Enum):
@@ -74,6 +78,8 @@ class WorkflowEngine:
                 self._run_fix_bug(workflow)
             elif workflow.type == WorkflowType.REFACTOR:
                 self._run_refactor(workflow)
+            elif workflow.type == WorkflowType.CUSTOM_TASK:
+                self._run_custom_task(workflow)
             else:
                 raise ValueError(f"Unsupported workflow type: {workflow.type!r}")
             workflow.status = WorkflowStatus.COMPLETED
@@ -130,8 +136,14 @@ class WorkflowEngine:
         self.session.commit()
 
     def _read_spec(self, spec_path: str) -> str:
+        # Security: jail spec_path to the configured workspace directory to
+        # prevent path traversal (e.g. ../../../../etc/passwd).
+        workspace_root = Path(settings.WORKSPACE_DIR).resolve()
+        resolved = (workspace_root / spec_path).resolve()
+        if not str(resolved).startswith(str(workspace_root)):
+            raise ValueError("Invalid spec_path: path escapes the workspace directory.")
         try:
-            with open(spec_path) as f:
+            with open(resolved) as f:
                 return f.read()
         except OSError:
             return ""
@@ -331,3 +343,43 @@ class WorkflowEngine:
         )
 
         self._run_review_step(workflow, code, requirements, parallel=False)
+
+    def _run_custom_task(self, workflow: Workflow) -> None:
+        if not workflow.agent_id:
+            raise ValueError("custom_task workflow requires an agent_id")
+            
+        agent_record = self.session.get(Agent, workflow.agent_id)
+        if not agent_record:
+            raise ValueError(f"Agent with id {workflow.agent_id} not found")
+            
+        # Security: strip CRLF from user-controlled fields before logging
+        # to prevent log injection / log forgery.
+        safe_name = agent_record.name.replace("\r", "").replace("\n", "")
+        safe_model = agent_record.llm_model.replace("\r", "").replace("\n", "")
+        logger.info("Running custom task with Agent: %s, model: %s", safe_name, safe_model)
+        custom_agent = CustomAgent(agent_record)
+        requirements = self._read_spec(workflow.spec_path)
+        
+        step = self._create_step(workflow.id, "Custom Task Execution", workflow.agent_id)
+        self._start_step(step)
+        
+        task = self._create_agent_task(step.id, requirements)
+        
+        try:
+            result = custom_agent.run({
+                "requirements": requirements,
+                # On ne passe pas volontairement file_path et current_content
+                # pour que CustomAgent agisse de façon générique (planner / output libre)
+                # Sauf s'il est conçu pour modifier un fichier précisément, 
+                # mais dans le doute, une requête libre est plus robuste pour 'executer une seule tache'.
+                "file_path": workflow.spec_path,
+            })
+            
+            response_text = str(result.get("output") or result.get("plan") or result.get("code") or result)
+            
+            self._complete_agent_task(task, response_text)
+            self._complete_step(step, success=True)
+        except Exception as exc:
+            self._complete_agent_task(task, "", str(exc))
+            self._complete_step(step, success=False)
+            raise

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create New Agent - Agent Studio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "electric-aura-start": "#2A81FF",
+                      "surface-tint": "#5f5e60",
+                      "tertiary": "#040302",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#c7c7c3",
+                      "surface-bright": "#fdf8f8",
+                      "surface-dim": "#ddd9d9",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#c7c6ca",
+                      "muted-slate": "#6B7280",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed-dim": "#cec4c2",
+                      "on-error": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "surface": "#fdf8f8",
+                      "tertiary-fixed": "#ebe0de",
+                      "surface-container-low": "#f7f3f2",
+                      "on-background": "#1c1b1b",
+                      "surface-variant": "#e5e2e1",
+                      "on-surface-variant": "#46464a",
+                      "on-secondary-fixed-variant": "#464744",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#f1edec",
+                      "electric-aura-end": "#A855F7",
+                      "emerald-pulse-start": "#10B981",
+                      "on-secondary-fixed": "#1b1c1a",
+                      "on-primary-fixed": "#1b1b1d",
+                      "primary": "#030304",
+                      "surface-container-highest": "#e5e2e1",
+                      "sunset-vibe-start": "#F97316",
+                      "on-tertiary-container": "#8c8382",
+                      "emerald-pulse-end": "#14B8A6",
+                      "surface-container-high": "#ebe7e7",
+                      "primary-container": "#1d1d1f",
+                      "on-tertiary-fixed": "#1f1a19",
+                      "sunset-vibe-end": "#EC4899",
+                      "background": "#fdf8f8",
+                      "inverse-primary": "#c8c6c8",
+                      "primary-fixed": "#e4e2e4",
+                      "on-primary-container": "#868587",
+                      "on-error-container": "#93000a",
+                      "outline": "#77767b",
+                      "glass-border": "rgba(255, 255, 255, 0.4)",
+                      "on-tertiary-fixed-variant": "#4c4544",
+                      "secondary-fixed": "#e3e2df",
+                      "tertiary-container": "#211c1b",
+                      "inverse-on-surface": "#f4f0ef",
+                      "on-surface": "#1c1b1b",
+                      "secondary-container": "#e0e0dc",
+                      "on-secondary-container": "#626360",
+                      "glass-surface": "rgba(255, 255, 255, 0.7)",
+                      "secondary": "#5e5f5c",
+                      "inverse-surface": "#313030",
+                      "primary-fixed-dim": "#c8c6c8",
+                      "on-primary-fixed-variant": "#474649",
+                      "error": "#ba1a1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1200px",
+                      "sm": "12px",
+                      "lg": "40px",
+                      "xs": "4px",
+                      "xl": "64px",
+                      "md": "24px",
+                      "base": "8px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-caps": ["Inter"],
+                      "display-mobile": ["Inter"],
+                      "caption": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "display": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+                      "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                      "headline-sm": ["24px", { "lineHeight": "1.4", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                      "headline-md": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                      "display-mobile": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                      "caption": ["13px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500" }],
+                      "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+                      "display": ["80px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 0.5px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 24px rgba(29, 29, 31, 0.05);
+        }
+        
+        .input-field {
+            background-color: rgba(250, 249, 245, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: transparent;
+            background-clip: padding-box;
+            box-shadow: 0 0 0 2px rgba(42, 129, 255, 0.5); /* Electric aura start approx */
+        }
+        
+        .skill-chip.selected {
+            background: linear-gradient(to right, #F97316, #EC4899);
+            color: white;
+            border: none;
+        }
+        
+        .skill-chip {
+            background: rgba(249, 115, 22, 0.1);
+            color: #1c1b1b;
+            border: 1px solid transparent;
+        }
+        
+        /* Custom range slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid #2A81FF;
+            cursor: pointer;
+            margin-top: -10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #e5e2e1;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex overflow-hidden">
+<!-- SideNavBar Component -->
+<nav class="hidden md:flex flex-col h-full py-md px-sm bg-surface/70 dark:bg-surface-container-low/70 font-headline-sm text-headline-sm font-label-caps text-label-caps docked left-0 h-screen w-[280px] backdrop-blur-[30px] border-r border-glass-border shadow-[4px_0_24px_rgba(29,29,31,0.05)] z-20 absolute">
+<!-- Brand/Header -->
+<div class="flex items-center gap-sm px-sm mb-xl mt-sm">
+<div class="w-10 h-10 rounded-lg bg-gradient-to-br from-electric-aura-start to-electric-aura-end flex items-center justify-center text-white shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-surface-bright leading-tight">Nexus AI</h1>
+<p class="font-caption text-caption text-on-surface-variant/60">Enterprise Tier</p>
+</div>
+</div>
+<!-- Primary Actions -->
+<div class="px-sm mb-lg">
+<button class="w-full flex items-center justify-center gap-sm bg-primary text-on-primary py-sm rounded-xl font-body-md text-body-md font-medium hover:bg-primary/90 transition-colors shadow-md">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Project
+            </button>
+</div>
+<!-- Navigation Tabs -->
+<div class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant/60 dark:text-on-secondary-fixed-variant hover:bg-white/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-body-md text-body-md">Projects</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary dark:text-surface-bright font-bold border-r-2 border-electric-aura-start bg-white/5 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-body-md text-body-md">Agents</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant/60 dark:text-on-secondary-fixed-variant hover:bg-white/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">cloud_queue</span>
+<span class="font-body-md text-body-md">Cloud</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant/60 dark:text-on-secondary-fixed-variant hover:bg-white/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</div>
+<!-- Footer Tabs -->
+<div class="flex flex-col gap-xs mt-auto pt-lg border-t border-glass-border">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant/60 hover:bg-white/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-caption text-caption">Documentation</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant/60 hover:bg-white/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-caption text-caption">Support</span>
+</a>
+<!-- User Profile Snippet -->
+<div class="mt-md flex items-center gap-sm px-sm py-sm rounded-xl bg-surface-variant/30">
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full border border-glass-border" data-alt="A small circular avatar placeholder image showing a modern professional portrait in a bright studio setting. Soft lighting, neutral background, suitable for a sophisticated enterprise dashboard UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7wzdRtPvOyalnjaopFvjmfrL0oSPNaFqn1YxGaDX7atNdsX8RPWXlmcmdyNcX3XvprUKy8Zry0mpPcrqM1QYlT0PoMVKoN8bOf4g4NkH09He2hUkMNCJIJpCnQOW5VBsdb3LO0VoMCz02p4TMxFrEp1a5-jf2mdmakIY8lI-FNj3pQYXV52ufZFZ3fZlRRh-zMXn5QLJwWgHy4cPJDgqt4xCgFxFC82aUiDcJu2gvpYqmN5GJhcgt_SJd-LYqB_9fnbvUs5DprhA"/>
+<div class="flex-1 overflow-hidden">
+<p class="font-caption text-caption font-semibold truncate">Alex Morgan</p>
+<p class="text-[10px] text-on-surface-variant/60 truncate">alex@nexus.ai</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Workspace Area -->
+<div class="flex-1 flex flex-col md:ml-[280px] h-screen overflow-hidden relative">
+<!-- TopAppBar Component -->
+<header class="flex justify-between items-center h-16 px-md bg-surface/70 dark:bg-surface-container-low/70 font-body-md text-body-md font-headline-sm text-headline-sm docked top-0 full-width backdrop-blur-[30px] border-b border-glass-border shadow-[0_4px_24px_rgba(29,29,31,0.05)] z-10 sticky">
+<div class="flex items-center gap-lg">
+<h2 class="font-headline-sm text-headline-sm font-extrabold bg-gradient-to-r from-electric-aura-start to-electric-aura-end bg-clip-text text-transparent">Agent Studio</h2>
+<!-- Desktop Nav Links -->
+<nav class="hidden lg:flex items-center gap-md ml-xl">
+<a class="text-on-surface-variant/70 dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-surface-bright transition-all font-body-md text-body-md" href="#">Dashboard</a>
+<a class="text-primary dark:text-surface-bright border-b-2 border-electric-aura-start pb-1 font-body-md text-body-md font-medium" href="#">Analytics</a>
+<a class="text-on-surface-variant/70 dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-surface-bright transition-all font-body-md text-body-md" href="#">Logs</a>
+</nav>
+</div>
+<!-- Search (on_left configuration conceptually relative to actions) -->
+<div class="hidden md:flex flex-1 max-w-md mx-xl relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/50">search</span>
+<input class="w-full bg-surface-variant/30 border border-glass-border rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-electric-aura-start focus:ring-opacity-50 transition-all outline-none" placeholder="Search agents, skills..." type="text"/>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant/70 hover:text-primary transition-all p-2 rounded-full hover:bg-surface-variant/50">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant/70 hover:text-primary transition-all p-2 rounded-full hover:bg-surface-variant/50">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<button class="hidden sm:flex items-center gap-2 bg-gradient-to-r from-electric-aura-start to-electric-aura-end text-white px-4 py-2 rounded-lg font-body-md text-body-md font-medium shadow-md hover:shadow-lg transition-all hover:opacity-90">
+                    Deploy Agent
+                </button>
+<img alt="User avatar" class="w-8 h-8 rounded-full border border-glass-border cursor-pointer md:hidden" data-alt="Small user avatar for mobile top bar. Modern professional portrait, neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3Rj6jPZQaKk2oHp0PAZVzdka04Zqv4cbSfehrke1jwyJYJnCaLqP0naomOdKaF5B7ZbziDwmz1mFXumcWvNyE34ZP5VP_VuSYrWd-eMRMQVIEJyeN8xBXrvWTikHJxmtBZsIua9QZ0qER90Bj4KEWOPMbK2GIjtjt8bWAy_4yRnOTJm79TUf9cpi3Yooc6WiUp6vbqqA10aH6oQXgGt1i2D1vUs0fWAHfqf-9kZ2D073LdXLNo_uh5cjl3XnWt5gBCQdYwItKnq4"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto p-4 md:p-xl flex justify-center pb-24">
+<div class="w-full max-w-[800px] flex flex-col gap-lg">
+<!-- Page Header -->
+<div class="mb-2">
+<h1 class="font-headline-lg text-headline-lg text-primary">Create New Agent</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Configure a specialized autonomous agent for your workflow.</p>
+</div>
+<!-- Wizard Progress -->
+<div class="flex items-center gap-4 mb-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-gradient-to-r from-electric-aura-start to-electric-aura-end text-white flex items-center justify-center font-bold text-sm shadow-md">1</div>
+<span class="font-caption text-caption font-semibold text-primary">Identity</span>
+</div>
+<div class="h-[2px] w-12 bg-surface-variant"></div>
+<div class="flex items-center gap-2 opacity-50">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold text-sm">2</div>
+<span class="font-caption text-caption font-semibold">Skills</span>
+</div>
+<div class="h-[2px] w-12 bg-surface-variant"></div>
+<div class="flex items-center gap-2 opacity-50">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold text-sm">3</div>
+<span class="font-caption text-caption font-semibold">Model</span>
+</div>
+</div>
+<!-- Step 1: Persona Identity Container -->
+<div class="glass-card rounded-[32px] p-lg flex flex-col gap-xl">
+<div class="flex flex-col md:flex-row gap-xl">
+<!-- Avatar Selection -->
+<div class="flex flex-col gap-4 w-full md:w-1/3">
+<label class="font-body-md text-body-md font-semibold text-primary">Agent Avatar</label>
+<div class="aspect-square rounded-[24px] bg-surface-variant/30 border-2 border-dashed border-glass-border flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-surface-variant/50 transition-colors group relative overflow-hidden">
+<img alt="Selected Premium 3D Agent Avatar" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A premium, stylized 3D rendered avatar of a robotic or abstract digital entity. Glowing neon accents against a dark, sleek background. High-end, sophisticated aesthetic suitable for a modern AI dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8X0Zy7yIPVg_7ccgwuYZc_j6wGSJfB8PDaQzVfMw4AkiIYisu-dmuG3oxRFDpgXuIeL2PhRqzzoKyriqXFCnYybwQ4bAQC6IEp5Vrztvnn-5Dmn_FQVnDozzOAfPnPdVHrnWC0KiJ55ehP-SApU1wscyF9qoO0B3xQb-QX_bycIc7sYHxChzunu0YdDq_E2ODr-Ow_JmaY3CRkNzVAIjnNRcz4TgIR8jllf3rbLNoCUATl21df0D6K9pjq1uLQV5mvTq3r-VK37Y"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+<div class="relative z-10 flex flex-col items-center p-4 bg-white/10 backdrop-blur-md rounded-xl border border-white/20">
+<span class="material-symbols-outlined text-white text-3xl mb-1">magic_button</span>
+<span class="font-caption text-caption text-white font-medium">Generate AI Avatar</span>
+</div>
+</div>
+<div class="flex gap-2 justify-center mt-2">
+<div class="w-10 h-10 rounded-full border-2 border-electric-aura-start cursor-pointer overflow-hidden">
+<img alt="Avatar option 1" class="w-full h-full object-cover" data-alt="A small thumbnail of a 3D rendered futuristic robot face. Glowing blue eyes, sleek white metallic plating. Clean, minimalist studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5ZTSBT86FF_QeLSIToE6i_HsYPbZta659-9MjWzPCwnUIuKJ1GF0QvyyBIJh2GPxBstVt9uBxgDLYfMJ1nBXbbReyBjWHeE_k0oYWrszCMvzp7AbmNTbxSWo5a25efpHQ0pDTmmT4FVgZhqKri_lLER4ayauUZorDvfUEyDcI4z47zruoi5v8VkVjDXXLYlWjup-NbOHXX4ffoxMIO7GnTm_GcRhZ69U6KYGFZzvkMcdODNS701q7stMXJDOHzL9he-m77HFjyrQ"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-transparent hover:border-glass-border cursor-pointer overflow-hidden">
+<img alt="Avatar option 2" class="w-full h-full object-cover" data-alt="A small thumbnail of a 3D rendered abstract geometric shape. Glowing orange and pink gradients. Sophisticated, modern art style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCY6IDe3Cyt_v-WL4LX2j50rH_swR_ln4llnlDZxh1citvBm2_2689XDHnzmQn8dC438YoylGRSBWwdDwJ4fvvBLkDg8y5atAgL5OTJZkUlStvtQWVmi_Gg4uTZpEUQBI4_TPr1NAJO55iCWAUzvnj1hMD2Um8M6I4qQnhmlFiAyoBwzbhwvQoVHavayrN7EEuDPfg0EyDFOpKF1fejqiW6NrI4HUVB5C_DA01ti2gb--d8UAMuVSaM_QcyQr-8LinAPn7uGtWlkIw"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-transparent hover:border-glass-border cursor-pointer overflow-hidden bg-surface-variant/50 flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">add</span>
+</div>
+</div>
+</div>
+<!-- Text Fields -->
+<div class="flex flex-col gap-lg w-full md:w-2/3">
+<div class="flex flex-col gap-2">
+<label class="font-body-md text-body-md font-semibold text-primary" for="agent-name">Agent Name</label>
+<input class="input-field px-4 py-3 font-body-md text-body-md w-full" id="agent-name" placeholder="e.g. DataMiner Alpha" type="text" value="Research Assistant Beta"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-body-md text-body-md font-semibold text-primary" for="agent-bio">System Prompt / Description</label>
+<textarea class="input-field px-4 py-3 font-body-md text-body-md w-full resize-none" id="agent-bio" placeholder="Describe the agent's primary function and tone..." rows="4"></textarea>
+<p class="font-caption text-caption text-on-surface-variant/60 text-right">0 / 500</p>
+</div>
+</div>
+</div>
+<!-- Step 2 Preview: Core Competencies (Simplified for visual density in one view) -->
+<div class="mt-4 pt-xl border-t border-glass-border">
+<div class="flex justify-between items-end mb-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Core Competencies</h3>
+<p class="font-caption text-caption text-on-surface-variant mt-1">Select specialized skills for this agent.</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="skill-chip selected px-4 py-2 rounded-full font-label-caps text-label-caps shadow-sm">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">code</span> Code Analysis</span>
+</button>
+<button class="skill-chip px-4 py-2 rounded-full font-label-caps text-label-caps hover:bg-surface-variant/50 transition-colors">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">brush</span> UI Design</span>
+</button>
+<button class="skill-chip selected px-4 py-2 rounded-full font-label-caps text-label-caps shadow-sm">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">dataset</span> Data Mining</span>
+</button>
+<button class="skill-chip px-4 py-2 rounded-full font-label-caps text-label-caps hover:bg-surface-variant/50 transition-colors">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">edit_document</span> Copywriting</span>
+</button>
+<button class="skill-chip px-4 py-2 rounded-full font-label-caps text-label-caps hover:bg-surface-variant/50 transition-colors">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">api</span> API Integration</span>
+</button>
+<button class="px-4 py-2 rounded-full border border-dashed border-outline-variant text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-variant/30 transition-colors">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">add</span> Custom Skill</span>
+</button>
+</div>
+</div>
+<!-- Step 3 Preview: Operational Model -->
+<div class="mt-4 pt-xl border-t border-glass-border">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-6">Operational Model</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<!-- Slider 1 -->
+<div class="flex flex-col gap-4 bg-surface-variant/20 p-4 rounded-xl border border-glass-border">
+<div class="flex justify-between items-center">
+<label class="font-body-md text-body-md font-semibold text-primary">Creativity vs. Precision</label>
+<span class="font-caption text-caption bg-surface-variant px-2 py-1 rounded text-on-surface">Balanced</span>
+</div>
+<input class="w-full mt-2" max="100" min="0" type="range" value="50"/>
+<div class="flex justify-between font-caption text-caption text-on-surface-variant/70 mt-1">
+<span>Precise (0)</span>
+<span>Creative (1)</span>
+</div>
+</div>
+<!-- Slider 2 -->
+<div class="flex flex-col gap-4 bg-surface-variant/20 p-4 rounded-xl border border-glass-border">
+<div class="flex justify-between items-center">
+<label class="font-body-md text-body-md font-semibold text-primary">Autonomous Level</label>
+<span class="font-caption text-caption bg-surface-variant px-2 py-1 rounded text-on-surface">High</span>
+</div>
+<input class="w-full mt-2" max="100" min="0" type="range" value="80"/>
+<div class="flex justify-between font-caption text-caption text-on-surface-variant/70 mt-1">
+<span>Requires Approval</span>
+<span>Fully Autonomous</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="flex justify-between items-center mt-6 pt-4">
+<button class="px-6 py-3 rounded-xl border border-glass-border bg-white/50 hover:bg-white/80 text-primary font-body-md text-body-md font-medium transition-all shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span> Back
+                    </button>
+<button class="px-8 py-3 rounded-xl bg-gradient-to-r from-electric-aura-start to-electric-aura-end text-white font-body-md text-body-md font-bold shadow-[0_4px_20px_rgba(42,129,255,0.4)] hover:shadow-[0_6px_24px_rgba(42,129,255,0.6)] hover:scale-[1.02] transition-all flex items-center gap-2 group">
+                        Deploy Agent <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">rocket_launch</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

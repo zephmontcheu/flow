@@ -1,0 +1,297 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Zephflow - Create Project</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "glass-border": "rgba(255, 255, 255, 0.4)",
+                        "on-primary-fixed": "#1b1b1d",
+                        "on-tertiary-fixed-variant": "#4c4544",
+                        "surface-container-high": "#ebe7e7",
+                        "muted-slate": "#6B7280",
+                        "sunset-vibe-start": "#F97316",
+                        "on-tertiary-container": "#8c8382",
+                        "surface-tint": "#5f5e60",
+                        "sunset-vibe-end": "#EC4899",
+                        "on-tertiary-fixed": "#1f1a19",
+                        "on-primary-container": "#868587",
+                        "on-primary-fixed-variant": "#474649",
+                        "error": "#ba1a1a",
+                        "emerald-pulse-end": "#14B8A6",
+                        "on-surface-variant": "#46464a",
+                        "tertiary-fixed-dim": "#cec4c2",
+                        "surface-bright": "#fdf8f8",
+                        "outline-variant": "#c7c6ca",
+                        "on-secondary-container": "#626360",
+                        "electric-aura-end": "#A855F7",
+                        "primary-container": "#1d1d1f",
+                        "on-background": "#1c1b1b",
+                        "primary-fixed-dim": "#c8c6c8",
+                        "primary": "#030304",
+                        "surface-container": "#f1edec",
+                        "glass-surface": "rgba(255, 255, 255, 0.7)",
+                        "secondary-container": "#e0e0dc",
+                        "background": "#fdf8f8",
+                        "surface-variant": "#e5e2e1",
+                        "on-secondary-fixed": "#1b1c1a",
+                        "on-surface": "#1c1b1b",
+                        "secondary-fixed": "#e3e2df",
+                        "secondary": "#5e5f5c",
+                        "surface-container-low": "#f7f3f2",
+                        "tertiary": "#040302",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f4f0ef",
+                        "electric-aura-start": "#2A81FF",
+                        "surface-dim": "#ddd9d9",
+                        "emerald-pulse-start": "#10B981",
+                        "surface-container-highest": "#e5e2e1",
+                        "inverse-primary": "#c8c6c8",
+                        "tertiary-fixed": "#ebe0de",
+                        "outline": "#77767b",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#211c1b",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface": "#fdf8f8",
+                        "secondary-fixed-dim": "#c7c7c3",
+                        "primary-fixed": "#e4e2e4",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#464744",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#313030",
+                        "warm-ivory": "#FAF9F5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "4xl": "2rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "40px",
+                        "base": "8px",
+                        "md": "24px",
+                        "xl": "64px",
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-mobile": ["Inter"],
+                        "display": ["Inter"],
+                        "caption": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "display-mobile": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "display": ["80px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "caption": ["13px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #FAF9F5;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel-1 {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 0.5px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 30px rgba(29, 29, 31, 0.05);
+        }
+        .glass-panel-2 {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 0.5px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px rgba(29, 29, 31, 0.08);
+        }
+        .input-glass {
+            background: rgba(250, 249, 245, 0.5);
+            border: 1px solid rgba(29, 29, 31, 0.1);
+            transition: all 0.3s ease;
+        }
+        .input-glass:focus {
+            outline: none;
+            border-color: transparent;
+            background: linear-gradient(#FAF9F5, #FAF9F5) padding-box,
+                        linear-gradient(to right, #2A81FF, #A855F7) border-box;
+            border: 1px solid transparent;
+            box-shadow: 0 0 15px rgba(42, 129, 255, 0.1);
+        }
+        .btn-gradient {
+            background: linear-gradient(to right, #F97316, #EC4899);
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.2);
+        }
+        .chip-active {
+            background: linear-gradient(to right, rgba(42, 129, 255, 0.1), rgba(168, 85, 247, 0.1));
+            border: 1px solid rgba(42, 129, 255, 0.3);
+            color: #1d1d1f;
+        }
+        .chip-inactive {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(29, 29, 31, 0.1);
+            color: #46464a;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md text-primary antialiased min-h-screen flex overflow-x-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen w-[280px] fixed left-0 top-0 py-xl px-md bg-glass-surface/70 backdrop-blur-3xl border-r border-glass-border shadow-[rgba(29,29,31,0.05)_0px_4px_30px] z-50">
+<div class="mb-xl flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-gradient-to-br from-electric-aura-start to-electric-aura-end flex items-center justify-center text-white font-bold font-headline-sm">Z</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed">Zephflow</h1>
+<p class="font-caption text-caption text-muted-slate">AI Orchestration</p>
+</div>
+</div>
+
+<div class="flex-1 flex flex-col gap-xs mt-lg"><a class="flex items-center gap-sm px-sm py-sm rounded-xl font-bold border-r-2 border-electric-aura-start text-primary dark:text-primary-fixed bg-surface-container-low/50 transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">folder_copy</span>
+                Projects
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low/50 transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+                Agents
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low/50 transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+                Workflow
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low/50 transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">cloud_queue</span>
+                Cloud
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low/50 transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Usage
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low/50 transition-colors active:scale-95 duration-200 mt-auto" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a></div>
+</nav>
+<!-- Main Workspace -->
+<div class="flex-1 md:ml-[280px] flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="h-20 w-full flex items-center justify-between px-gutter bg-background/80 backdrop-blur-md sticky top-0 z-40 border-b border-glass-border">
+<div class="font-headline-md text-headline-md font-extrabold bg-gradient-to-r from-electric-aura-start to-electric-aura-end bg-clip-text text-transparent">Zephflow</div>
+<div class="flex items-center gap-md">
+<div class="relative w-64 hidden sm:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-muted-slate">search</span>
+<input class="w-full pl-[36px] pr-sm py-[6px] rounded-full input-glass font-body-md text-body-md text-primary placeholder:text-muted-slate focus-within:ring-2 focus-within:ring-electric-aura-start" placeholder="Search..." type="text">
+</div>
+<div class="flex items-center gap-sm text-primary dark:text-primary-fixed">
+<button class="p-xs rounded-full hover:opacity-80 transition-opacity"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-xs rounded-full hover:opacity-80 transition-opacity"><span class="material-symbols-outlined">help_outline</span></button>
+<div class="w-8 h-8 rounded-full bg-surface-tint ml-xs overflow-hidden">
+<!-- Placeholder for profile image -->
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas Content -->
+<main class="flex-1 p-gutter lg:p-xl max-w-container-max mx-auto w-full flex items-start justify-center">
+<div class="w-full max-w-3xl glass-panel-1 rounded-4xl p-lg flex flex-col gap-xl">
+<div class="flex flex-col gap-sm">
+<h2 class="font-headline-md text-headline-md text-primary">Create Project</h2>
+<p class="font-body-md text-body-md text-muted-slate">Define your next intelligent workflow.</p>
+</div>
+<!-- Section 1: Project Identity -->
+<div class="flex flex-col gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Project Name</label>
+<input class="w-full rounded-2xl p-sm input-glass font-body-lg text-body-lg text-primary placeholder:text-muted-slate/50" placeholder="e.g. Data Pipeline Refactor" type="text">
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Description (Optional)</label>
+<input class="w-full rounded-2xl p-sm input-glass font-body-md text-body-md text-primary placeholder:text-muted-slate/50" placeholder="Briefly describe the goal..." type="text">
+</div>
+</div>
+<!-- Section 2: Task Editor -->
+<div class="flex flex-col gap-sm">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Task Definition</label>
+<div class="glass-panel-2 rounded-3xl p-sm flex flex-col focus-within:ring-2 focus-within:ring-electric-aura-start/30 transition-all">
+<textarea class="w-full h-32 bg-transparent border-none resize-none font-body-md text-body-md text-primary placeholder:text-muted-slate/50 p-sm focus:ring-0" placeholder="Describe your task details..."></textarea>
+<div class="flex items-center justify-between mt-sm p-xs border-t border-glass-border pt-sm">
+<div class="flex items-center gap-sm">
+<button class="p-xs rounded-full hover:bg-surface-variant/50 transition-colors text-muted-slate hover:text-primary">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<div class="relative group">
+<button class="flex items-center gap-xs px-sm py-[6px] rounded-full border border-outline-variant bg-white/50 hover:bg-white/80 transition-colors text-sm font-medium text-on-surface-variant">
+                                        GPT-4o
+                                        <span class="material-symbols-outlined" style="font-size: 16px;">expand_more</span>
+</button>
+</div>
+</div>
+<button class="btn-gradient px-md py-[8px] rounded-full text-white font-label-caps text-label-caps flex items-center gap-xs hover:opacity-90 transition-opacity active:scale-95">
+                                Start
+                                <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Section 3: Predefined Workflows -->
+<div class="flex flex-col gap-md">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Pick a workflow</label>
+<div class="flex flex-wrap gap-sm">
+<button class="flex items-center gap-xs px-sm py-[8px] rounded-full font-caption text-caption transition-all hover:brightness-95 bg-electric-aura-start/10 border border-electric-aura-start/30 text-electric-aura-start">
+<span class="material-symbols-outlined text-electric-aura-start" style="font-size: 18px; font-variation-settings: &quot;FILL&quot; 1;">auto_awesome</span>
+                            Auto
+                        </button>
+<button class="flex items-center gap-xs px-sm py-[8px] rounded-full font-caption text-caption transition-all hover:brightness-95 bg-sunset-vibe-start/10 border border-sunset-vibe-start/30 text-sunset-vibe-start">
+<span class="material-symbols-outlined" style="font-size: 18px;">bug_report</span>
+                            Fix a bug
+                        </button>
+<button class="flex items-center gap-xs px-sm py-[8px] rounded-full font-caption text-caption transition-all hover:brightness-95 bg-electric-aura-end/10 border border-electric-aura-end/30 text-electric-aura-end">
+<span class="material-symbols-outlined" style="font-size: 18px;">description</span>
+                            Spec first
+                        </button>
+<button class="flex items-center gap-xs px-sm py-[8px] rounded-full font-caption text-caption transition-all hover:brightness-95 bg-emerald-pulse-start/10 border border-emerald-pulse-start/30 text-emerald-pulse-start">
+<span class="material-symbols-outlined" style="font-size: 18px;">format_list_bulleted</span>
+                            Requirements first
+                        </button>
+<button class="flex items-center gap-xs px-sm py-[8px] rounded-full font-caption text-caption transition-all hover:brightness-95 bg-primary/10 border border-primary/30 text-primary relative pr-md">
+<span class="material-symbols-outlined" style="font-size: 18px;">layers</span>
+                            Multi-model
+                            <span class="absolute -top-1 -right-1 bg-gradient-to-r from-sunset-vibe-start to-sunset-vibe-end text-[8px] font-bold text-white px-1 py-[2px] rounded-sm">BETA</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+
+</body></html>
